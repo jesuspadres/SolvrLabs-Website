@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why a Battery Beats a Time Limit - Recharge</title>
+    <meta name="description" content="Scarcity makes people careful, self-set limits cut use 16%, and hard walls get bypassed. The research behind Recharge&#x27;s battery.">
+    <link rel="canonical" href="https://www.solvrlabs.com/recharge/blog/why-a-battery-beats-a-time-limit">
+    <meta property="og:title" content="Why a Battery Beats a Time Limit - Recharge">
+    <meta property="og:description" content="Scarcity makes people careful, self-set limits cut use 16%, and hard walls get bypassed. The research behind Recharge&#x27;s battery.">
+    <meta property="og:image" content="https://www.solvrlabs.com/recharge/blog/images/why-a-battery-beats-a-time-limit.png">
+    <meta property="og:url" content="https://www.solvrlabs.com/recharge/blog/why-a-battery-beats-a-time-limit">
+    <meta property="og:site_name" content="Recharge by Solvr Labs">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Why a Battery Beats a Time Limit - Recharge">
+    <meta name="twitter:description" content="Scarcity makes people careful, self-set limits cut use 16%, and hard walls get bypassed. The research behind Recharge&#x27;s battery.">
+    <meta name="twitter:image" content="https://www.solvrlabs.com/recharge/blog/images/why-a-battery-beats-a-time-limit.png">
+    <meta name="author" content="Jessy Padres">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="2026-11-29">
+    <script type="application/ld+json" data-seo="solvr">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Why a Battery Beats a Time Limit",
+   "description": "Scarcity makes people careful, self-set limits cut use 16%, and hard walls get bypassed. The research behind Recharge's battery.",
+   "image": "https://www.solvrlabs.com/recharge/blog/images/why-a-battery-beats-a-time-limit.png",
+   "url": "https://www.solvrlabs.com/recharge/blog/why-a-battery-beats-a-time-limit",
+   "mainEntityOfPage": "https://www.solvrlabs.com/recharge/blog/why-a-battery-beats-a-time-limit",
+   "datePublished": "2026-11-29",
+   "articleSection": "Research",
+   "inLanguage": "en-US",
+   "author": {
+    "@type": "Person",
+    "@id": "https://www.solvrlabs.com/about#jessy",
+    "name": "Jessy Padres",
+    "url": "https://www.solvrlabs.com/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.solvrlabs.com/#organization",
+    "name": "Solvr Labs",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.solvrlabs.com/assets/solvr-labs-high-resolution-logo.png"
+    }
+   },
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "Recharge",
+    "operatingSystem": "iOS",
+    "applicationCategory": "HealthApplication",
+    "url": "https://www.solvrlabs.com/recharge"
+   }
+  }
+ ]
+}
+</script>
+    <link rel="icon" type="image/png" href="/assets/favicon-recharge.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50:'#f0f5ff',100:'#e1ebff',200:'#c8d8fe',300:'#a3bffc',400:'#7da0f8',500:'#5a7de6',600:'#4664d6',700:'#3a53bd',800:'#33469a',900:'#2c3a7c',950:'#1d264e' },
+                        gray: { 50:'#f9fafb',100:'#f2f3f6',200:'#e5e7eb',300:'#d1d5db',400:'#9ca3af',500:'#6b7280',600:'#4b5563',700:'#374151',800:'#1f2937',900:'#1d1e20' },
+                        charge: { 400:'#4ade80', 500:'#34C759', 600:'#28a745' },
+                    },
+                    fontFamily: { sans: ['"DM Sans"','system-ui','sans-serif'], display: ['"DM Sans"','system-ui','sans-serif'] },
+                },
+            },
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'DM Sans', system-ui, sans-serif; }
+        html { overflow-x: clip; }
+        ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: #f2f3f6; } ::-webkit-scrollbar-thumb { background: #5a7de6; border-radius: 3px; }
+        .reveal { opacity:0; transform:translateY(24px); transition:opacity 0.7s ease-out, transform 0.7s ease-out; }
+        .reveal.visible { opacity:1; transform:translateY(0); }
+        .reveal-delay-1 { transition-delay:0.1s; } .reveal-delay-2 { transition-delay:0.2s; } .reveal-delay-3 { transition-delay:0.3s; }
+        .burger span { display:block; width:22px; height:2px; background:#2c3a7c; transition:all 0.3s ease; }
+        .burger.active span:nth-child(1) { transform:rotate(45deg) translate(5px,5px); }
+        .burger.active span:nth-child(2) { opacity:0; }
+        .burger.active span:nth-child(3) { transform:rotate(-45deg) translate(5px,-5px); }
+        .faq-answer { max-height:0; overflow:hidden; transition:max-height 0.4s ease-out; }
+        .faq-item.open .faq-answer { max-height:400px; }
+        .faq-item.open .faq-icon { transform:rotate(45deg); }
+        .faq-icon { transition:transform 0.3s ease; }
+        .legal h2 { font-size:1.35rem; font-weight:700; color:#2c3a7c; margin:2.25rem 0 0.75rem; }
+        .legal h3 { font-size:1.05rem; font-weight:600; color:#1d1e20; margin:1.5rem 0 0.5rem; }
+        .legal p { color:#4b5563; line-height:1.75; margin:0.75rem 0; }
+        .legal ul { list-style:disc; padding-left:1.4rem; margin:0.75rem 0; color:#4b5563; line-height:1.75; }
+        .legal li { margin:0.35rem 0; }
+        .legal a { color:#4664d6; text-decoration:underline; text-underline-offset:2px; }
+        .legal strong { color:#1d1e20; }
+        .prose h2 { font-size: 1.5rem; font-weight: 700; color: #2c3a7c; margin-top: 2.5rem; margin-bottom: 1rem; }
+        .prose h3 { font-size: 1.2rem; font-weight: 600; color: #33469a; margin-top: 2rem; margin-bottom: 0.75rem; }
+        .prose p { color: #4b5563; line-height: 1.8; margin-bottom: 1.25rem; }
+        .prose ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1.25rem; }
+        .prose ul li { color: #4b5563; line-height: 1.8; margin-bottom: 0.5rem; }
+        .prose strong { color: #1d1e20; font-weight: 600; }
+        .battery-bar { background:linear-gradient(90deg,#34C759,#4ade80); }
+    </style>
+</head>
+<body class="bg-white text-gray-900 overflow-x-hidden">
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200/60">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center justify-between h-20">
+                <a href="/recharge" class="flex items-center gap-3 py-3.5">
+                    <img src="/assets/recharge-icon.png" alt="Recharge" class="h-9 w-9 rounded-[10px] shadow-sm">
+                    <span class="font-bold text-xl text-brand-900">Recharge</span>
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="/recharge#features" class="text-base font-medium text-gray-500 hover:text-brand-600 transition-colors">Features</a>
+                    <a href="/recharge#how" class="text-base font-medium text-gray-500 hover:text-brand-600 transition-colors">How it works</a>
+                    <a href="/recharge#faq" class="text-base font-medium text-gray-500 hover:text-brand-600 transition-colors">FAQ</a>
+                    <a href="/recharge/support" class="text-base font-medium text-gray-500 hover:text-brand-600 transition-colors">Support</a>
+                    <a href="/recharge/blog" class="text-base font-medium text-gray-500 hover:text-brand-600 transition-colors">Blog</a>
+                    <a href="/" class="text-sm font-medium text-gray-400 hover:text-brand-600 transition-colors">Solvr Labs &rarr;</a>
+                </div>
+                <button id="burger" class="burger md:hidden flex flex-col gap-1.5 p-2" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-100">
+            <div class="px-6 py-4 space-y-1">
+                <a href="/recharge#features" class="block px-3 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50">Features</a>
+                <a href="/recharge#how" class="block px-3 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50">How it works</a>
+                <a href="/recharge#faq" class="block px-3 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50">FAQ</a>
+                <a href="/recharge/support" class="block px-3 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50">Support</a>
+                    <a href="/recharge/blog" class="block px-3 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50">Blog</a>
+                <a href="/" class="block px-3 py-2.5 text-sm font-medium text-gray-400 rounded-lg hover:bg-gray-50">Solvr Labs &rarr;</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-32 pb-12 bg-gradient-to-b from-brand-50/70 to-white">
+        <div class="max-w-3xl mx-auto px-6">
+            <a href="/recharge/blog" class="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:text-brand-700 transition-colors mb-6">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"/></svg>
+                Recharge Blog
+            </a>
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-xs font-semibold text-charge-600 bg-green-50 px-2.5 py-1 rounded-full">Research</span>
+                <span class="text-xs text-gray-400">Nov 29, 2026</span>
+            </div>
+            <h1 class="font-bold text-3xl sm:text-4xl text-brand-900 leading-tight mb-4">Why a Battery Beats a Time Limit</h1>
+            <p class="text-gray-500 text-lg leading-relaxed">Scarcity makes people careful, self-set limits cut use 16%, and hard walls get bypassed. The research behind Recharge&#x27;s battery.</p>
+        </div>
+    </section>
+
+    <article class="py-12 bg-white">
+        <div class="max-w-3xl mx-auto px-6 prose">
+<img src="/recharge/blog/images/why-a-battery-beats-a-time-limit.png" alt="Illustration: a big battery at 62% with a lightning bolt, recharging from a phone left on a bench while its owner walks away. A card reads minus 16% app use with self-set limits, 12 weeks." class="w-full rounded-2xl border border-gray-200" width="1200" height="630">
+
+<h2>A limit you can see draining is a limit you can plan around</h2>
+
+<p>Most screen time tools give you one number: a daily cap. You get 60 minutes of Instagram, you blow through it by lunch, a screen pops up, and you tap "ignore." Tomorrow it resets and you do it again.</p>
+
+<p>When I built Recharge I wanted something closer to how a phone battery feels. You look at it, you see 40%, and you change what you do without anyone telling you to. You turn the brightness down, you skip the video, you plug in when you can. Nobody needs a hard wall for that. They just need to see the level going down.</p>
+
+<p>That's the whole idea behind Recharge: each group of apps gets a battery. It drains while you use those apps and recharges while you're away from them. At 0% the apps shield until the battery comes back. It's not a blocker, it's a budget.</p>
+
+<p>I didn't come up with this out of nowhere. There's research pointing in this direction, and I want to walk through it honestly, including where it stops.</p>
+
+<h2>Scarcity makes people careful</h2>
+
+<p>In 2012, Anuj Shah, Sendhil Mullainathan and Eldar Shafir published a set of experiments in <em>Science</em> about what happens when people have less of something (<a href="https://www.science.org/doi/10.1126/science.1222426" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">Science</a>). Their argument: scarcity changes how people allocate attention. It makes them engage more deeply with whatever is scarce.</p>
+
+<p>One of the experiments used an Angry Birds style game. Some players got 30 shots, some got 150. The players with fewer shots spent more time aiming each one. When they couldn't borrow extra shots, they earned more points per shot than the players with plenty: 2.31 versus 1.67 (<a href="http://bear.warrington.ufl.edu/brenner/mar7588/Papers/shah-science2012.pdf" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">full paper</a>). The authors put it this way: if scarcity can engage us too much, abundance might engage us too little.</p>
+
+<p>That second half is the part that matters for phones. An app that feels unlimited gets used carelessly. Ten minutes here, twenty there, and none of it feels like it cost anything. A visible, shrinking budget makes each session feel like a choice.</p>
+
+<h3>But watch out for borrowing</h3>
+
+<p>The same paper has a warning in it. When the players with less could borrow from future rounds, they borrowed too much and did worse overall. The more focused they were on the current round, the more they borrowed against the next one.</p>
+
+<p>That's exactly what "Ignore Limit" is. It's borrowing from tomorrow's version of you, for free. So in Recharge, the emergency unlock isn't free. You set what it costs, like a countdown you have to sit through, and you can let an accountability partner know when you use it. You can still get in. It just isn't the path of least resistance.</p>
+
+<h2>People actually want limits, and limits work</h2>
+
+<p>The biggest study I know of on this is "Digital Addiction" by Hunt Allcott, Matthew Gentzkow and Lena Song, published in the <em>American Economic Review</em> in 2022 (<a href="https://www.nber.org/papers/w28936" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">NBER</a>). About 2,000 Android users took part for 12 weeks, and some of them got an app that let them set their own daily limits.</p>
+
+<ul>
+<li>The limits cut use of the targeted apps by 22 minutes a day, a 16% drop, over the full 12 weeks.</li>
+<li>78% of people set limits that actually blocked them, and kept using them through the final weeks.</li>
+<li>People were willing to give up $4.20 to keep the limit feature for three weeks. They wanted the help.</li>
+<li>The authors' model estimates that self-control problems cause 31% of social media use.</li>
+</ul>
+
+<p>That last number is a model estimate, not a direct measurement, and the study ran in early 2020 with people recruited through Facebook and Instagram ads. But the direction is clear: a lot of people use these apps more than they want to, and they'll take a tool that helps.</p>
+
+<h2>Less social media, better mood</h2>
+
+<p>A smaller study from the University of Pennsylvania tested what happens when you cut back. Melissa Hunt's team had 143 undergraduates either use social media as normal or limit Facebook, Snapchat and Instagram to 10 minutes per platform per day for three weeks. The limited group saw significant decreases in both depression and loneliness, and the effect was strongest for people who started out more depressed (<a href="https://penntoday.upenn.edu/news/social-media-use-increases-depression-and-loneliness" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">Penn Today</a>).</p>
+
+<p>It's one study with college students, so I wouldn't stretch it too far. But it lines up with what a lot of people feel: less scrolling, better days.</p>
+
+<h2>Why hard walls fail</h2>
+
+<p>Here's the problem with a strict daily cap. It's all or nothing. You're either fine or you're locked out, and when you're locked out at 3 p.m. with a real reason to open the app, you turn the whole thing off. A 2024 study of more than 1,000 people using the friction app one sec found something telling: several people said they went looking for it after failing to stick to Screen Time limits (<a href="https://www.medien.ifi.lmu.de/pubdb/publications/pub/haliburton2024chi/haliburton2024chi.pdf" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">Haliburton et al., CHI 2024</a>). The same study found people closed the app instead of continuing on about a third of their attempts once there was a small pause in the way.</p>
+
+<p>So small, constant pressure seems to beat a single hard wall. A battery is that kind of pressure. You see 72% in the morning and spend freely. You see 20% after lunch and think twice. You get a warning before you run low. And if you put the phone down for a while, it comes back, so a slow morning doesn't ruin the whole day.</p>
+
+<h2>What the battery adds that a timer doesn't</h2>
+
+<ul>
+<li><strong>You can see it.</strong> The level is right there in the app, with warnings before you run low. With Recharge Plus it also sits on your Lock Screen and in the Dynamic Island, so the budget is in front of you instead of hidden in Settings.</li>
+<li><strong>Stepping away is rewarded.</strong> Time away recharges the battery. A timer only counts down. A battery gives you a reason to go for a walk.</li>
+<li><strong>It's per habit.</strong> Social, games and video can each have their own battery, size and recharge speed, so one binge doesn't lock everything.</li>
+<li><strong>Borrowing costs something.</strong> The emergency unlock is there, at a price you choose.</li>
+</ul>
+
+<h2>Where the research stops</h2>
+
+<p>I want to be straight about this: nobody has run a study on a battery-style limit specifically. What I've done is take findings about scarcity, self-set limits and friction and build them into one mechanic. I think it's the right design, and I'll keep watching how people actually use it. If the data says something different, I'll change it.</p>
+
+<p>If you want to try it, <a href="/recharge" class="text-brand-600 hover:text-brand-700 font-medium">Recharge is free to start with one battery</a>. It takes about two minutes to set up. Start with the one group of apps that eats your evenings and see what happens when you can watch it drain.</p>
+
+<h2>Sources</h2>
+
+<ul>
+<li><a href="https://www.science.org/doi/10.1126/science.1222426" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">Some Consequences of Having Too Little</a>, Shah, Mullainathan &amp; Shafir, Science 338(6107), 2012</li>
+<li><a href="https://www.nber.org/papers/w28936" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">Digital Addiction</a>, Allcott, Gentzkow &amp; Song, NBER Working Paper 28936; American Economic Review 112(7), 2022</li>
+<li><a href="https://penntoday.upenn.edu/news/social-media-use-increases-depression-and-loneliness" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">Social media use increases depression and loneliness</a>, Penn Today, Nov 9, 2018 (on Hunt et al., Journal of Social and Clinical Psychology)</li>
+<li><a href="https://www.medien.ifi.lmu.de/pubdb/publications/pub/haliburton2024chi/haliburton2024chi.pdf" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">A Longitudinal In-the-Wild Investigation of Design Frictions to Prevent Smartphone Overuse</a>, Haliburton et al., CHI 2024</li>
+</ul>
+
+<div class="mt-12 p-6 rounded-2xl bg-brand-50/70 border border-brand-100 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+    <img src="/assets/recharge-icon.png" alt="" class="h-14 w-14 rounded-[16px] shadow-sm flex-shrink-0" width="56" height="56">
+    <div class="flex-1">
+        <p class="font-bold text-brand-900 text-lg" style="margin:0">Your apps run on a battery.</p>
+        <p class="text-gray-500 text-sm" style="margin:0.25rem 0 0">Recharge is free for iPhone with one battery. iOS 17 or later.</p>
+    </div>
+    <a href="/recharge" class="inline-flex items-center px-6 py-3 text-sm font-semibold rounded-full bg-brand-900 text-white hover:bg-brand-800 transition-colors">Get Recharge</a>
+</div>
+
+<div class="mt-14 pt-8 border-t border-gray-200 flex items-center gap-4" data-author="jessy">
+    <img src="/assets/me.JPG" alt="Jessy Padres" class="w-16 h-16 rounded-full object-cover border border-gray-200 flex-shrink-0" width="64" height="64" loading="lazy">
+    <div>
+        <span class="block text-xs font-semibold uppercase tracking-wider text-gray-400">Written by</span>
+        <a href="/about" class="block font-bold text-lg text-brand-900 hover:text-brand-600 transition-colors">Jessy Padres</a>
+        <span class="block text-sm text-gray-500 leading-relaxed">I build Recharge at Solvr Labs, an Arizona studio. I wanted a screen time limit I'd actually keep.</span>
+    </div>
+</div>
+
+        </div>
+    </article>
+
+    <section class="py-16 bg-brand-50/50">
+        <div class="max-w-3xl mx-auto px-6">
+            <h3 class="reveal font-bold text-xl text-brand-900 mb-6">More from the Recharge blog</h3>
+            <div class="reveal reveal-delay-1 space-y-4">
+                <a href="/recharge/blog/recharge-vs-screen-time-opal-one-sec" class="block bg-white rounded-xl p-5 border border-gray-200/80 hover:border-brand-200 transition-colors">
+                    <span class="text-xs text-gray-400">Nov 29, 2026</span>
+                    <h4 class="font-semibold text-brand-900 mt-1">Recharge vs Screen Time, Opal and one sec</h4>
+                </a>
+                <a href="/recharge/blog/battery-digital-detox-guide" class="block bg-white rounded-xl p-5 border border-gray-200/80 hover:border-brand-200 transition-colors">
+                    <span class="text-xs text-gray-400">Nov 29, 2026</span>
+                    <h4 class="font-semibold text-brand-900 mt-1">A Digital Detox That Doesn&#x27;t Need Willpower</h4>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-900 text-white">
+        <div class="max-w-6xl mx-auto px-6 py-14">
+            <div class="grid md:grid-cols-4 gap-10">
+                <div class="md:col-span-2">
+                    <a href="/recharge" class="inline-flex items-center gap-3 mb-4"><img src="/assets/recharge-icon.png" alt="Recharge" class="h-10 w-10 rounded-[11px]"><span class="font-bold text-xl">Recharge</span></a>
+                    <p class="text-brand-300/60 text-sm leading-relaxed max-w-xs">Screen Time, as a battery. Made by <a href="/" class="underline underline-offset-2 hover:text-white">Solvr Labs</a>.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-sm mb-4 uppercase tracking-wider text-brand-300/80">App</h4>
+                    <ul class="space-y-2"><li><a href="/recharge" class="text-brand-300/50 hover:text-white text-sm transition-colors">Overview</a></li><li><a href="/recharge#faq" class="text-brand-300/50 hover:text-white text-sm transition-colors">FAQ</a></li><li><a href="/recharge/support" class="text-brand-300/50 hover:text-white text-sm transition-colors">Support</a></li><li><a href="/recharge/blog" class="text-brand-300/50 hover:text-white text-sm transition-colors">Blog</a></li></ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-sm mb-4 uppercase tracking-wider text-brand-300/80">Legal</h4>
+                    <ul class="space-y-2"><li><a href="/recharge/privacy" class="text-brand-300/50 hover:text-white text-sm transition-colors">Privacy Policy</a></li><li><a href="/recharge/terms" class="text-brand-300/50 hover:text-white text-sm transition-colors">Terms of Use</a></li><li><a href="/recharge/copyright" class="text-brand-300/50 hover:text-white text-sm transition-colors">Copyright</a></li></ul>
+                </div>
+            </div>
+            <div class="border-t border-brand-800 mt-10 pt-6 text-center text-brand-300/40 text-xs">&copy; 2026 Solvr Labs, LLC. All rights reserved. Recharge is a trademark of Solvr Labs, LLC. Apple, iPhone, Screen Time and App Store are trademarks of Apple Inc.</div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('burger').addEventListener('click', function() { this.classList.toggle('active'); document.getElementById('mobile-menu').classList.toggle('hidden'); });
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        document.querySelectorAll('.faq-item button').forEach(b => b.addEventListener('click', () => b.parentElement.classList.toggle('open')));
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

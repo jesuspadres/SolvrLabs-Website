@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recharge vs Screen Time, Opal and one sec - Recharge</title>
+    <meta name="description" content="Timers, pauses, blocks and batteries: how the main screen time apps work, and which one fits the way you use your phone.">
+    <link rel="canonical" href="https://www.solvrlabs.com/recharge/blog/recharge-vs-screen-time-opal-one-sec">
+    <meta property="og:title" content="Recharge vs Screen Time, Opal and one sec - Recharge">
+    <meta property="og:description" content="Timers, pauses, blocks and batteries: how the main screen time apps work, and which one fits the way you use your phone.">
+    <meta property="og:image" content="https://www.solvrlabs.com/recharge/blog/images/recharge-vs-screen-time-opal-one-sec.png">
+    <meta property="og:url" content="https://www.solvrlabs.com/recharge/blog/recharge-vs-screen-time-opal-one-sec">
+    <meta property="og:site_name" content="Recharge by Solvr Labs">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Recharge vs Screen Time, Opal and one sec - Recharge">
+    <meta name="twitter:description" content="Timers, pauses, blocks and batteries: how the main screen time apps work, and which one fits the way you use your phone.">
+    <meta name="twitter:image" content="https://www.solvrlabs.com/recharge/blog/images/recharge-vs-screen-time-opal-one-sec.png">
+    <meta name="author" content="Jessy Padres">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="2026-11-29">
+    <script type="application/ld+json" data-seo="solvr">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Recharge vs Screen Time, Opal and one sec",
+   "description": "Timers, pauses, blocks and batteries: how the main screen time apps work, and which one fits the way you use your phone.",
+   "image": "https://www.solvrlabs.com/recharge/blog/images/recharge-vs-screen-time-opal-one-sec.png",
+   "url": "https://www.solvrlabs.com/recharge/blog/recharge-vs-screen-time-opal-one-sec",
+   "mainEntityOfPage": "https://www.solvrlabs.com/recharge/blog/recharge-vs-screen-time-opal-one-sec",
+   "datePublished": "2026-11-29",
+   "articleSection": "Comparison",
+   "inLanguage": "en-US",
+   "author": {
+    "@type": "Person",
+    "@id": "https://www.solvrlabs.com/about#jessy",
+    "name": "Jessy Padres",
+    "url": "https://www.solvrlabs.com/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.solvrlabs.com/#organization",
+    "name": "Solvr Labs",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.solvrlabs.com/assets/solvr-labs-high-resolution-logo.png"
+    }
+   },
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "Recharge",
+    "operatingSystem": "iOS",
+    "applicationCategory": "HealthApplication",
+    "url": "https://www.solvrlabs.com/recharge"
+   }
+  }
+ ]
+}
+</script>
+    <link rel="icon" type="image/png" href="/assets/favicon-recharge.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50:'#f0f5ff',100:'#e1ebff',200:'#c8d8fe',300:'#a3bffc',400:'#7da0f8',500:'#5a7de6',600:'#4664d6',700:'#3a53bd',800:'#33469a',900:'#2c3a7c',950:'#1d264e' },
+                        gray: { 50:'#f9fafb',100:'#f2f3f6',200:'#e5e7eb',300:'#d1d5db',400:'#9ca3af',500:'#6b7280',600:'#4b5563',700:'#374151',800:'#1f2937',900:'#1d1e20' },
+                        charge: { 400:'#4ade80', 500:'#34C759', 600:'#28a745' },
+                    },
+                    fontFamily: { sans: ['"DM Sans"','system-ui','sans-serif'], display: ['"DM Sans"','system-ui','sans-serif'] },
+                },
+            },
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'DM Sans', system-ui, sans-serif; }
+        html { overflow-x: clip; }
+        ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: #f2f3f6; } ::-webkit-scrollbar-thumb { background: #5a7de6; border-radius: 3px; }
+        .reveal { opacity:0; transform:translateY(24px); transition:opacity 0.7s ease-out, transform 0.7s ease-out; }
+        .reveal.visible { opacity:1; transform:translateY(0); }
+        .reveal-delay-1 { transition-delay:0.1s; } .reveal-delay-2 { transition-delay:0.2s; } .reveal-delay-3 { transition-delay:0.3s; }
+        .burger span { display:block; width:22px; height:2px; background:#2c3a7c; transition:all 0.3s ease; }
+        .burger.active span:nth-child(1) { transform:rotate(45deg) translate(5px,5px); }
+        .burger.active span:nth-child(2) { opacity:0; }
+        .burger.active span:nth-child(3) { transform:rotate(-45deg) translate(5px,-5px); }
+        .faq-answer { max-height:0; overflow:hidden; transition:max-height 0.4s ease-out; }
+        .faq-item.open .faq-answer { max-height:400px; }
+        .faq-item.open .faq-icon { transform:rotate(45deg); }
+        .faq-icon { transition:transform 0.3s ease; }
+        .legal h2 { font-size:1.35rem; font-weight:700; color:#2c3a7c; margin:2.25rem 0 0.75rem; }
+        .legal h3 { font-size:1.05rem; font-weight:600; color:#1d1e20; margin:1.5rem 0 0.5rem; }
+        .legal p { color:#4b5563; line-height:1.75; margin:0.75rem 0; }
+        .legal ul { list-style:disc; padding-left:1.4rem; margin:0.75rem 0; color:#4b5563; line-height:1.75; }
+        .legal li { margin:0.35rem 0; }
+        .legal a { color:#4664d6; text-decoration:underline; text-underline-offset:2px; }
+        .legal strong { color:#1d1e20; }
+        .prose h2 { font-size: 1.5rem; font-weight: 700; color: #2c3a7c; margin-top: 2.5rem; margin-bottom: 1rem; }
+        .prose h3 { font-size: 1.2rem; font-weight: 600; color: #33469a; margin-top: 2rem; margin-bottom: 0.75rem; }
+        .prose p { color: #4b5563; line-height: 1.8; margin-bottom: 1.25rem; }
+        .prose ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1.25rem; }
+        .prose ul li { color: #4b5563; line-height: 1.8; margin-bottom: 0.5rem; }
+        .prose strong { color: #1d1e20; font-weight: 600; }
+        .battery-bar { background:linear-gradient(90deg,#34C759,#4ade80); }
+    </style>
+</head>
+<body class="bg-white text-gray-900 overflow-x-hidden">
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200/60">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center justify-between h-20">
+                <a href="/recharge" class="flex items-center gap-3 py-3.5">
+                    <img src="/assets/recharge-icon.png" alt="Recharge" class="h-9 w-9 rounded-[10px] shadow-sm">
+                    <span class="font-bold text-xl text-brand-900">Recharge</span>
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="/recharge#features" class="text-base font-medium text-gray-500 hover:text-brand-600 transition-colors">Features</a>
+                    <a href="/recharge#how" class="text-base font-medium text-gray-500 hover:text-brand-600 transition-colors">How it works</a>
+                    <a href="/recharge#faq" class="text-base font-medium text-gray-500 hover:text-brand-600 transition-colors">FAQ</a>
+                    <a href="/recharge/support" class="text-base font-medium text-gray-500 hover:text-brand-600 transition-colors">Support</a>
+                    <a href="/recharge/blog" class="text-base font-medium text-gray-500 hover:text-brand-600 transition-colors">Blog</a>
+                    <a href="/" class="text-sm font-medium text-gray-400 hover:text-brand-600 transition-colors">Solvr Labs &rarr;</a>
+                </div>
+                <button id="burger" class="burger md:hidden flex flex-col gap-1.5 p-2" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-100">
+            <div class="px-6 py-4 space-y-1">
+                <a href="/recharge#features" class="block px-3 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50">Features</a>
+                <a href="/recharge#how" class="block px-3 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50">How it works</a>
+                <a href="/recharge#faq" class="block px-3 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50">FAQ</a>
+                <a href="/recharge/support" class="block px-3 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50">Support</a>
+                    <a href="/recharge/blog" class="block px-3 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50">Blog</a>
+                <a href="/" class="block px-3 py-2.5 text-sm font-medium text-gray-400 rounded-lg hover:bg-gray-50">Solvr Labs &rarr;</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-32 pb-12 bg-gradient-to-b from-brand-50/70 to-white">
+        <div class="max-w-3xl mx-auto px-6">
+            <a href="/recharge/blog" class="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:text-brand-700 transition-colors mb-6">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"/></svg>
+                Recharge Blog
+            </a>
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-xs font-semibold text-charge-600 bg-green-50 px-2.5 py-1 rounded-full">Comparison</span>
+                <span class="text-xs text-gray-400">Nov 29, 2026</span>
+            </div>
+            <h1 class="font-bold text-3xl sm:text-4xl text-brand-900 leading-tight mb-4">Recharge vs Screen Time, Opal and one sec</h1>
+            <p class="text-gray-500 text-lg leading-relaxed">Timers, pauses, blocks and batteries: how the main screen time apps work, and which one fits the way you use your phone.</p>
+        </div>
+    </section>
+
+    <article class="py-12 bg-white">
+        <div class="max-w-3xl mx-auto px-6 prose">
+<img src="/recharge/blog/images/recharge-vs-screen-time-opal-one-sec.png" alt="Illustration: four cards showing ways to limit screen time: Timer, Pause and Block in grey, and a lifted green Battery card labeled Recharge that refills when you rest." class="w-full rounded-2xl border border-gray-200" width="1200" height="630">
+
+<h2>Every screen time app picks a mechanism</h2>
+
+<p>If you've tried to cut down on your phone, you've probably tried a few of these. They all want the same thing, but they work in very different ways, and the way a tool works decides whether you keep using it after week two.</p>
+
+<p>Here's how I see the main options, including the one I built. I've tried to describe each one the way its makers do, and I've linked to their own pages so you can check.</p>
+
+<h2>The four ways apps try to help</h2>
+
+<ul>
+<li><strong>A daily timer:</strong> you get X minutes, then a block screen. Apple Screen Time, Opal and ScreenZen all offer this.</li>
+<li><strong>A pause before opening:</strong> a breath or a short delay every time you open an app. That's one sec's main idea.</li>
+<li><strong>A hard block:</strong> apps are off for a session or a schedule. Freedom and Brick lean on this.</li>
+<li><strong>A battery:</strong> a budget that drains while you use the apps and refills while you're away. That's Recharge.</li>
+</ul>
+
+<h2>Apple Screen Time</h2>
+
+<p>It's built in and free, which is a big deal. You set App Limits per app or category, and when you hit the limit you get a block screen. The catch is the "Ignore Limit" button, with "One More Minute" right there. There is a "Block at End of Limit" setting that removes that option and asks for the Screen Time passcode instead (<a href="https://waittounlock.com/blog/block-at-end-of-limit-missing" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">Wait to Unlock</a>), but if you set the passcode yourself, you know it. In a big 2022 study, the economists behind "Digital Addiction" described Screen Time's limits as flexible and easy to override (<a href="https://www.nber.org/papers/w28936" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">NBER</a>).</p>
+
+<p><strong>Good for:</strong> a free first step. <strong>Weak spot:</strong> one tap gets you past it, and once the limit is gone for the day, it's gone.</p>
+
+<h2>Opal</h2>
+
+<p>Opal blocks apps "on a schedule or time limit" and scores your focus every day (<a href="https://opalapp.com/" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">Opal</a>). You can set daily limits from 5 minutes up, add a waiting room with different resistance levels, and use Deep Focus, which "won't let you cancel or bypass at all" (<a href="https://apps.apple.com/us/app/opal-screen-time-control/id1497465230" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">App Store</a>). It's polished and has a lot of features.</p>
+
+<p><strong>Good for:</strong> people who want strict, scheduled focus blocks. <strong>Weak spot:</strong> limits are still a clock that hits zero. There's nothing that gives you time back for staying away.</p>
+
+<h2>one sec</h2>
+
+<p>one sec puts a pause in front of the apps you pick: a deep breath, a breathing exercise, or something like typing random text before the app opens (<a href="https://one-sec.app/" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">one sec</a>). It's one of the few tools with real research behind it. A 2024 study of 1,039 one sec users found people closed the app instead of continuing on 33% of their attempts (<a href="https://www.medien.ifi.lmu.de/pubdb/publications/pub/haliburton2024chi/haliburton2024chi.pdf" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">Haliburton et al., CHI 2024</a>).</p>
+
+<p><strong>Good for:</strong> breaking the reflex of opening an app without thinking. <strong>Weak spot:</strong> the pause helps you decide whether to open the app. It doesn't tell you how much you've already spent today. In that study, people continued to the app on 67% of attempts.</p>
+
+<h2>Freedom</h2>
+
+<p>Freedom blocks apps, websites or the whole internet for sessions you set up, with a Locked Mode that "prevents quitting a Freedom session" (<a href="https://freedom.to/" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">Freedom</a>). The free plan allows sessions up to two hours. Premium is $39.99 a year or $8.99 a month.</p>
+
+<p><strong>Good for:</strong> deep work blocks, especially on a computer. <strong>Weak spot:</strong> it's on or off. It's great for "no Twitter from 9 to 12" and less helpful for "a little Instagram is fine, just not three hours."</p>
+
+<h2>Brick</h2>
+
+<p>Brick is a physical device. You tap your phone on it to block apps, and you have to tap it again to unblock, so the off switch lives somewhere else in your house (<a href="https://getbrick.com/" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">Brick</a>). It's $59 for the device.</p>
+
+<p><strong>Good for:</strong> people who need a real physical barrier. <strong>Weak spot:</strong> it's a wall, and walls don't help you use something in moderation.</p>
+
+<h2>ScreenZen</h2>
+
+<p>ScreenZen blocks apps and websites "with daily limits and simple schedules," and it's completely free, supported by donations (<a href="https://www.screenzen.co/" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">ScreenZen</a>). For a free app it's generous.</p>
+
+<p><strong>Good for:</strong> a free, more serious version of Screen Time. <strong>Weak spot:</strong> it's still built on limits and schedules, not a budget that refills.</p>
+
+<h2>Recharge</h2>
+
+<p>Here's what I built and why it's different from all of the above.</p>
+
+<ul>
+<li><strong>A battery per habit.</strong> You group the apps you want to use less, like social, games or video. Each group gets its own battery, with a size and recharge speed you can tune, starting from Saver, Standard or Extended.</li>
+<li><strong>It drains while you use the apps.</strong> Warnings nudge you before you run low.</li>
+<li><strong>It recharges while you're away.</strong> This is the part none of the tools above do. Time off the apps earns time back, so stepping away is rewarded instead of just being the absence of scrolling.</li>
+<li><strong>At 0%, the apps shield</strong> using Apple's Screen Time, until the battery recovers.</li>
+<li><strong>The emergency unlock costs something you choose,</strong> like a short countdown. It's a speed bump, not a wall, and you can have one friend notified when you use it.</li>
+<li><strong>Schedules and days off.</strong> Lock or fast-drain a battery at certain times, and take a day off when you need one.</li>
+<li><strong>Private by design.</strong> iOS never tells Recharge which apps you picked. No ads, no trackers, no selling data (<a href="/recharge/privacy" class="text-brand-600 hover:text-brand-700 font-medium">Privacy Policy</a>).</li>
+</ul>
+
+<p>Recharge is free with one battery. Recharge Plus adds unlimited batteries, tuning, widgets and Live Activities, Podcast mode, Days off and themes. It runs on iPhone with iOS 17 or later.</p>
+
+<h2>Quick comparison</h2>
+
+<div class="overflow-x-auto mb-6">
+<table class="w-full text-sm text-left border border-gray-200 rounded-xl overflow-hidden">
+<thead class="bg-brand-50 text-brand-900"><tr><th class="p-3">App</th><th class="p-3">How it limits</th><th class="p-3">Earn time back by stepping away?</th><th class="p-3">Way out</th></tr></thead>
+<tbody class="text-gray-600">
+<tr class="border-t border-gray-200"><td class="p-3 font-semibold">Screen Time</td><td class="p-3">Daily timer per app or category</td><td class="p-3">No</td><td class="p-3">Ignore Limit, or passcode</td></tr>
+<tr class="border-t border-gray-200"><td class="p-3 font-semibold">Opal</td><td class="p-3">Schedules and daily limits</td><td class="p-3">No</td><td class="p-3">Emergency pass; none in Deep Focus</td></tr>
+<tr class="border-t border-gray-200"><td class="p-3 font-semibold">one sec</td><td class="p-3">Pause before opening</td><td class="p-3">No</td><td class="p-3">Continue after the pause</td></tr>
+<tr class="border-t border-gray-200"><td class="p-3 font-semibold">Freedom</td><td class="p-3">Block sessions</td><td class="p-3">No</td><td class="p-3">End session (unless Locked Mode)</td></tr>
+<tr class="border-t border-gray-200"><td class="p-3 font-semibold">Brick</td><td class="p-3">Physical tap to block</td><td class="p-3">No</td><td class="p-3">Tap the device again</td></tr>
+<tr class="border-t border-gray-200"><td class="p-3 font-semibold">ScreenZen</td><td class="p-3">Daily limits and schedules</td><td class="p-3">No</td><td class="p-3">Per the app's settings</td></tr>
+<tr class="border-t border-gray-200 bg-green-50/60"><td class="p-3 font-semibold">Recharge</td><td class="p-3">A battery per group of apps</td><td class="p-3">Yes</td><td class="p-3">Emergency unlock at a cost you set</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Which one should you use?</h2>
+
+<p>Honestly, it depends on what's going wrong. If you open Instagram without thinking 40 times a day, a pause like one sec's is a good fit. If you need three hours of no internet to write, Freedom or Brick will do that better than anything. If you just want to try something free, start with Screen Time.</p>
+
+<p>But if your problem is the slow leak, the "I didn't mean to spend two hours on that" kind, I think a battery is the better shape. You can see your budget, you can spend it how you want, and putting the phone down actually gets you something back. That's why I built <a href="/recharge" class="text-brand-600 hover:text-brand-700 font-medium">Recharge</a>. It's free to start, and setup takes about two minutes.</p>
+
+<p>If you want the research behind the battery idea, I wrote that up in <a href="/recharge/blog/why-a-battery-beats-a-time-limit" class="text-brand-600 hover:text-brand-700 font-medium">Why a Battery Beats a Time Limit</a>.</p>
+
+<h2>Sources</h2>
+
+<ul>
+<li><a href="https://waittounlock.com/blog/block-at-end-of-limit-missing" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">Why "Block at End of Limit" Is Missing from Your Screen Time Settings</a>, Wait to Unlock</li>
+<li><a href="https://www.nber.org/papers/w28936" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">Digital Addiction</a>, Allcott, Gentzkow &amp; Song, NBER / American Economic Review, 2022</li>
+<li><a href="https://opalapp.com/" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">Opal</a> and <a href="https://apps.apple.com/us/app/opal-screen-time-control/id1497465230" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">Opal on the App Store</a>, checked Nov 2026</li>
+<li><a href="https://one-sec.app/" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">one sec</a>, checked Nov 2026</li>
+<li><a href="https://www.medien.ifi.lmu.de/pubdb/publications/pub/haliburton2024chi/haliburton2024chi.pdf" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">A Longitudinal In-the-Wild Investigation of Design Frictions to Prevent Smartphone Overuse</a>, Haliburton et al., CHI 2024</li>
+<li><a href="https://freedom.to/" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">Freedom</a>, checked Nov 2026</li>
+<li><a href="https://getbrick.com/" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">Brick</a>, checked Nov 2026</li>
+<li><a href="https://www.screenzen.co/" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank" rel="noopener">ScreenZen</a>, checked Nov 2026</li>
+</ul>
+
+<div class="mt-12 p-6 rounded-2xl bg-brand-50/70 border border-brand-100 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+    <img src="/assets/recharge-icon.png" alt="" class="h-14 w-14 rounded-[16px] shadow-sm flex-shrink-0" width="56" height="56">
+    <div class="flex-1">
+        <p class="font-bold text-brand-900 text-lg" style="margin:0">Your apps run on a battery.</p>
+        <p class="text-gray-500 text-sm" style="margin:0.25rem 0 0">Recharge is free for iPhone with one battery. iOS 17 or later.</p>
+    </div>
+    <a href="/recharge" class="inline-flex items-center px-6 py-3 text-sm font-semibold rounded-full bg-brand-900 text-white hover:bg-brand-800 transition-colors">Get Recharge</a>
+</div>
+
+<div class="mt-14 pt-8 border-t border-gray-200 flex items-center gap-4" data-author="jessy">
+    <img src="/assets/me.JPG" alt="Jessy Padres" class="w-16 h-16 rounded-full object-cover border border-gray-200 flex-shrink-0" width="64" height="64" loading="lazy">
+    <div>
+        <span class="block text-xs font-semibold uppercase tracking-wider text-gray-400">Written by</span>
+        <a href="/about" class="block font-bold text-lg text-brand-900 hover:text-brand-600 transition-colors">Jessy Padres</a>
+        <span class="block text-sm text-gray-500 leading-relaxed">I build Recharge at Solvr Labs, an Arizona studio. I wanted a screen time limit I'd actually keep.</span>
+    </div>
+</div>
+
+        </div>
+    </article>
+
+    <section class="py-16 bg-brand-50/50">
+        <div class="max-w-3xl mx-auto px-6">
+            <h3 class="reveal font-bold text-xl text-brand-900 mb-6">More from the Recharge blog</h3>
+            <div class="reveal reveal-delay-1 space-y-4">
+                <a href="/recharge/blog/why-a-battery-beats-a-time-limit" class="block bg-white rounded-xl p-5 border border-gray-200/80 hover:border-brand-200 transition-colors">
+                    <span class="text-xs text-gray-400">Nov 29, 2026</span>
+                    <h4 class="font-semibold text-brand-900 mt-1">Why a Battery Beats a Time Limit</h4>
+                </a>
+                <a href="/recharge/blog/battery-digital-detox-guide" class="block bg-white rounded-xl p-5 border border-gray-200/80 hover:border-brand-200 transition-colors">
+                    <span class="text-xs text-gray-400">Nov 29, 2026</span>
+                    <h4 class="font-semibold text-brand-900 mt-1">A Digital Detox That Doesn&#x27;t Need Willpower</h4>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-900 text-white">
+        <div class="max-w-6xl mx-auto px-6 py-14">
+            <div class="grid md:grid-cols-4 gap-10">
+                <div class="md:col-span-2">
+                    <a href="/recharge" class="inline-flex items-center gap-3 mb-4"><img src="/assets/recharge-icon.png" alt="Recharge" class="h-10 w-10 rounded-[11px]"><span class="font-bold text-xl">Recharge</span></a>
+                    <p class="text-brand-300/60 text-sm leading-relaxed max-w-xs">Screen Time, as a battery. Made by <a href="/" class="underline underline-offset-2 hover:text-white">Solvr Labs</a>.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-sm mb-4 uppercase tracking-wider text-brand-300/80">App</h4>
+                    <ul class="space-y-2"><li><a href="/recharge" class="text-brand-300/50 hover:text-white text-sm transition-colors">Overview</a></li><li><a href="/recharge#faq" class="text-brand-300/50 hover:text-white text-sm transition-colors">FAQ</a></li><li><a href="/recharge/support" class="text-brand-300/50 hover:text-white text-sm transition-colors">Support</a></li><li><a href="/recharge/blog" class="text-brand-300/50 hover:text-white text-sm transition-colors">Blog</a></li></ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-sm mb-4 uppercase tracking-wider text-brand-300/80">Legal</h4>
+                    <ul class="space-y-2"><li><a href="/recharge/privacy" class="text-brand-300/50 hover:text-white text-sm transition-colors">Privacy Policy</a></li><li><a href="/recharge/terms" class="text-brand-300/50 hover:text-white text-sm transition-colors">Terms of Use</a></li><li><a href="/recharge/copyright" class="text-brand-300/50 hover:text-white text-sm transition-colors">Copyright</a></li></ul>
+                </div>
+            </div>
+            <div class="border-t border-brand-800 mt-10 pt-6 text-center text-brand-300/40 text-xs">&copy; 2026 Solvr Labs, LLC. All rights reserved. Recharge is a trademark of Solvr Labs, LLC. Apple, iPhone, Screen Time and App Store are trademarks of Apple Inc.</div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('burger').addEventListener('click', function() { this.classList.toggle('active'); document.getElementById('mobile-menu').classList.toggle('hidden'); });
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        document.querySelectorAll('.faq-item button').forEach(b => b.addEventListener('click', () => b.parentElement.classList.toggle('open')));
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
