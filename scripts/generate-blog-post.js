@@ -10,7 +10,11 @@
  *   2. Calls DeepSeek V4 Pro (via CheaperInference) to generate the blog post HTML
  *   3. Writes the post to blog/<slug>.html
  *   4. Adds a card to blog.html
- *   5. Removes the topic from the queue
+ *   5. Adds a "Related reading" link to the new post in 2 older related posts
+ *   6. Removes the topic from the queue
+ *
+ * Self-test: node scripts/generate-blog-post.js --self-test
+ * Internal-link rules for all posts: blog-art/README.md
  */
 
 const fs = require("fs");
@@ -237,11 +241,15 @@ Use these HTML elements:
 - <strong> for emphasis
 - <code> for inline code/tool names
 - <blockquote> for callout quotes
-- <a href="/radar" class="text-brand-600 hover:text-brand-700 font-medium"> for Radar links
-- <a href="https://taskline.solvrlabs.com" class="text-brand-600 hover:text-brand-700 font-medium" target="_blank"> for Taskline links
-- <a href="/contact" class="text-brand-600 hover:text-brand-700 font-medium"> for CTA links
+- <a href="..." class="text-brand-600 hover:text-brand-700 font-medium"> for internal links (add target="_blank" rel="noopener" for https://taskline.solvrlabs.com)
 
-Write 800-1200 words. End with a natural CTA linking to /assessment (free operations assessment) or /radar (whichever fits the topic). Do NOT include the article wrapper tags — just the inner content starting with an <h2>.`;
+Internal links (required, in the body paragraphs, not only the closing CTA):
+- The matching industry page: /home-services (plumbing, HVAC, electrical, roofing and other trades), /cleaning-services, /landscaping or /property-management.
+- The product that fits: /radar (AI receptionist and dispatcher: answers calls, books jobs, dispatches crews) or https://taskline.solvrlabs.com (TaskLine: free job management app with quotes, invoicing, scheduling and an AI receptionist).
+- /assessment (free operations assessment).
+- Anchor text must describe the page, e.g. "AI for cleaning companies". Never "click here" or "here".
+
+Write 800-1200 words. End with a natural CTA linking to /assessment or /radar (whichever fits the topic). Do NOT include the article wrapper tags — just the inner content starting with an <h2>.`;
 
   const articleContent = await callLLM(prompt);
 
@@ -440,7 +448,11 @@ Write 800-1200 words. End with a natural CTA linking to /assessment (free operat
   fs.writeFileSync(BLOG_INDEX, updatedIndex);
   console.log("Updated: blog.html with new card");
 
-  // 5. Remove topic from queue
+  // 5. Link the new post from 2 older related posts
+  const linked = linkFromOlderPosts(topic.slug, topic.title, articleContent, updatedIndex);
+  console.log(`Linked from: ${linked.join(", ") || "none"}`);
+
+  // 6. Remove topic from queue
   topics.shift();
   fs.writeFileSync(TOPICS_FILE, JSON.stringify(topics, null, 2) + "\n");
   console.log(`Removed topic from queue. ${topics.length} topics remaining.`);
@@ -448,7 +460,50 @@ Write 800-1200 words. End with a natural CTA linking to /assessment (free operat
   console.log("Done!");
 }
 
-main().catch((err) => {
+const INDUSTRY_PAGES = ["/home-services", "/cleaning-services", "/landscaping", "/property-management"];
+
+// Adds a "Related reading" line before the Sources list / author box / end of the article body.
+function addRelatedLink(html, slug, title) {
+  if (html.includes(`href="/blog/${slug}"`)) return html;
+  const line = `<p>Related reading: <a href="/blog/${slug}" class="text-brand-600 hover:text-brand-700 font-medium">${title}</a></p>\n`;
+  const end = html.indexOf("</article>");
+  let at = html.indexOf("<h2>Sources");
+  if (at < 0 || at > end) at = html.indexOf('<div class="mt-14 pt-8 border-t');
+  if (at < 0 || at > end) at = html.lastIndexOf("</div>", end);
+  return html.slice(0, at) + line + html.slice(at);
+}
+
+// Picks the 2 newest older posts that link the same industry page (falls back to the 2 newest).
+function linkFromOlderPosts(slug, title, articleContent, blogIndex) {
+  const industry = INDUSTRY_PAGES.find((p) => articleContent.includes(`href="${p}"`));
+  const slugs = [...new Set([...blogIndex.matchAll(/href="\/blog\/([a-z0-9-]+)"/g)].map((m) => m[1]))]
+    .filter((s) => s !== slug && fs.existsSync(path.join(ROOT, "blog", `${s}.html`)));
+  const body = (s) => {
+    const h = fs.readFileSync(path.join(ROOT, "blog", `${s}.html`), "utf-8");
+    return h.slice(h.indexOf("<article"), h.indexOf("</article>"));
+  };
+  const related = slugs.filter((s) => industry && body(s).includes(`href="${industry}"`));
+  const picks = (related.length >= 2 ? related : [...related, ...slugs.filter((s) => !related.includes(s))]).slice(0, 2);
+  for (const s of picks) {
+    const p = path.join(ROOT, "blog", `${s}.html`);
+    fs.writeFileSync(p, addRelatedLink(fs.readFileSync(p, "utf-8"), slug, title));
+  }
+  return picks;
+}
+
+function selfTest() {
+  const assert = require("assert");
+  const post = `<article><div class="prose"><p>Body</p>\n<h2>Sources</h2><ul></ul>\n</div></article>`;
+  const out = addRelatedLink(post, "new-post", "New Post");
+  assert(out.indexOf('href="/blog/new-post"') < out.indexOf("<h2>Sources"), "link goes before Sources");
+  assert.strictEqual(addRelatedLink(out, "new-post", "New Post"), out, "no duplicate link");
+  const bare = `<article><div class="prose"><p>Body</p></div>\n</article>`;
+  assert(addRelatedLink(bare, "x", "X").includes('<p>Body</p><p>Related reading'), "falls back to end of prose");
+  console.log("self-test ok");
+}
+
+if (process.argv[2] === "--self-test") selfTest();
+else main().catch((err) => {
   console.error("Error:", err.message);
   process.exit(1);
 });

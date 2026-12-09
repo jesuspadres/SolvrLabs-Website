@@ -721,6 +721,10 @@
     </footer>
 
 <script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>
   // ============================================================
   // Analytics helper — stub today, swap to real provider later.
   // ============================================================
@@ -728,6 +732,8 @@
     if (typeof console !== 'undefined' && console.debug) {
       console.debug('[trackEvent]', name, props || {});
     }
+    // Vercel Web Analytics custom event (queued until the insights script loads)
+    if (window.va) window.va('event', { name: name, data: props || {} });
     // When Plausible is installed sitewide:
     //   if (window.plausible) window.plausible(name, { props: props });
     // When GA4 is installed sitewide:

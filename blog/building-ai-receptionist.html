@@ -193,7 +193,8 @@
                 <li>For emergencies (like a burst pipe at 2am), it triggers an urgent alert with a different notification priority</li>
             </ul>
 
-            <h2>The Stack</h2>
+            <p>Today I set up this kind of receptionist for <a href="/home-services" class="text-brand-600 hover:text-brand-700 font-medium">plumbing, HVAC and electrical businesses</a> through <a href="/radar" class="text-brand-600 hover:text-brand-700 font-medium">Radar, our AI receptionist and dispatcher</a>.</p>
+<h2>The Stack</h2>
             <p>The voice AI layer handles the actual phone conversation &mdash; speech-to-text, natural language understanding, and text-to-speech. I spent a lot of time tuning the voice to sound natural. The uncanny valley is real with voice AI, and if the caller feels like they're talking to a robot, they hang up.</p>
             <p>Behind the voice layer, the logic runs through <strong>n8n</strong> workflows. n8n is where I wire everything together &mdash; it receives webhook events from the voice platform, processes the call data, hits the Google Calendar API, and pushes notifications to Discord.</p>
             <p>The Google Calendar integration was straightforward but had some tricky edge cases. Timezone handling is always a headache, and I had to account for buffer time between appointments (you can't book a plumber back-to-back with zero travel time).</p>
