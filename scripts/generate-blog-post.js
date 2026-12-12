@@ -13,6 +13,13 @@
  *   5. Adds a "Related reading" link to the new post in 2 older related posts
  *   6. Removes the topic from the queue
  *
+ * Header image (clay scene, see blog-art/README.md):
+ *   node scripts/generate-blog-post.js --header <1K png from ElevenLabs> <slug>
+ *   upscales with Real-ESRGAN x4plus, Lanczos to 2560x1440 and writes
+ *   blog/images/<slug>-2560.webp, -1280.webp and <slug>.jpg (link preview).
+ *   Run it before the post step; the post then uses that header. Without one it falls back
+ *   to an old-style blog/images/<slug>.png, or to the tag gradient card.
+ *
  * Self-test: node scripts/generate-blog-post.js --self-test
  * Internal-link rules for all posts: blog-art/README.md
  */
@@ -20,6 +27,8 @@
 const fs = require("fs");
 const path = require("path");
 const https = require("https");
+const { execFileSync } = require("child_process");
+const os = require("os");
 
 const ROOT = path.resolve(__dirname, "..");
 const TOPICS_FILE = path.join(ROOT, "blog", "topics.json");
@@ -110,6 +119,50 @@ function getGradient(tag) {
   if (tag === "Case Study") return "from-brand-500 to-brand-700";
   if (tag === "Comparison") return "from-brand-600 to-emerald-600";
   return "from-brand-600 to-brand-900";
+}
+
+// Clay header: Real-ESRGAN x4plus, then Lanczos to 2560x1440 (2x the 1K source).
+const REALESRGAN_DIR = process.env.REALESRGAN_DIR || path.join(os.homedir(), "Documents", "solvr-clay-images", "tool");
+
+function makeHeader(src, slug) {
+  if (!/^[a-z0-9-]+$/.test(slug)) throw new Error(`bad slug: ${slug}`);
+  if (!fs.existsSync(src)) throw new Error(`no such file: ${src}`);
+  const bin = path.join(REALESRGAN_DIR, "realesrgan-ncnn-vulkan");
+  if (!fs.existsSync(bin)) throw new Error(`Real-ESRGAN not found at ${bin} (set REALESRGAN_DIR)`);
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "header-"));
+  const up = path.join(tmp, "up.png");
+  const mid = path.join(tmp, "2560.png");
+  // The binary finds models/ relative to the working directory.
+  execFileSync(bin, ["-i", path.resolve(src), "-o", up, "-n", "realesrgan-x4plus", "-f", "png"], { cwd: REALESRGAN_DIR, stdio: "inherit" });
+  const out = (f) => path.join(ROOT, "blog", "images", f);
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-i", up, "-vf", "scale=2560:1440:flags=lanczos", mid]);
+  execFileSync("cwebp", ["-quiet", "-q", "80", "-m", "6", mid, "-o", out(`${slug}-2560.webp`)]);
+  execFileSync("cwebp", ["-quiet", "-q", "80", "-m", "6", "-resize", "1280", "720", mid, "-o", out(`${slug}-1280.webp`)]);
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-i", up, "-vf", "scale=1280:720:flags=lanczos", "-q:v", "3", out(`${slug}.jpg`)]);
+  fs.rmSync(tmp, { recursive: true, force: true });
+  console.log(`Header ready: blog/images/${slug}-2560.webp, -1280.webp, .jpg`);
+}
+
+// Markup for the post header, link-preview tags and blog card, from whichever header exists.
+function headerFor(slug, alt, exists = (f) => fs.existsSync(path.join(ROOT, "blog", "images", f))) {
+  const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  const url = "https://www.solvrlabs.com/blog/images/";
+  if (exists(`${slug}-1280.webp`)) {
+    const srcset = `/blog/images/${slug}-1280.webp 1280w, /blog/images/${slug}-2560.webp 2560w`;
+    return {
+      img: `<img src="/blog/images/${slug}-1280.webp" srcset="${srcset}" sizes="(min-width: 768px) 720px, 100vw" alt="${esc(alt)}" class="w-full h-auto rounded-2xl" width="2560" height="1440" fetchpriority="high">`,
+      meta: `<meta property="og:image" content="${url}${slug}.jpg">\n    <meta property="og:image:width" content="1280">\n    <meta property="og:image:height" content="720">\n    <meta name="twitter:card" content="summary_large_image">\n    <meta name="twitter:image" content="${url}${slug}.jpg">`,
+      card: `<div class="overflow-hidden" style="aspect-ratio:16/9"><img src="/blog/images/${slug}-1280.webp" srcset="${srcset}" sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" alt="" class="w-full h-full object-cover" loading="lazy"></div>`,
+    };
+  }
+  if (exists(`${slug}.png`)) {
+    return {
+      img: `<img src="/blog/images/${slug}.png" alt="${esc(alt)}" class="w-full rounded-2xl border border-gray-200" width="1200" height="630">`,
+      meta: `<meta property="og:image" content="${url}${slug}.png">\n    <meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">\n    <meta name="twitter:card" content="summary_large_image">\n    <meta name="twitter:image" content="${url}${slug}.png">`,
+      card: `<div class="overflow-hidden" style="aspect-ratio:1200/630"><img src="/blog/images/${slug}.png" alt="" class="w-full h-full object-cover" loading="lazy"></div>`,
+    };
+  }
+  return null;
 }
 
 // Read existing blog posts to pass as context for "More Posts" section
@@ -254,6 +307,8 @@ Write 800-1200 words. End with a natural CTA linking to /assessment or /radar (w
   const articleContent = await callLLM(prompt);
 
   // 3. Build full HTML page
+  const header = headerFor(topic.slug, topic.header_alt || topic.title);
+  if (!header) console.log("No header image found for this post: using the tag gradient card.");
   const html = `<!DOCTYPE html>
 <html lang="en" class="scroll-smooth overflow-x-hidden">
 <head>
@@ -262,6 +317,7 @@ Write 800-1200 words. End with a natural CTA linking to /assessment or /radar (w
     <title>${topic.title} - Solvr Labs</title>
     <meta name="description" content="${topic.summary.replace(/"/g, "&quot;")}">
     <link rel="icon" type="image/png" href="../assets/favicon-solvrlabs.png">
+    ${header ? header.meta : ""}
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -371,6 +427,7 @@ Write 800-1200 words. End with a natural CTA linking to /assessment or /radar (w
     <!-- Article Body -->
     <article class="py-16 bg-white">
         <div class="max-w-3xl mx-auto px-6 prose">
+            ${header ? header.img : ""}
             ${articleContent}
         </div>
     </article>
@@ -428,9 +485,9 @@ Write 800-1200 words. End with a natural CTA linking to /assessment or /radar (w
   const newCard = `
                 <!-- Post: ${topic.title} -->
                 <a href="/blog/${topic.slug}" class="reveal blog-card block bg-white rounded-2xl border border-gray-200/80 overflow-hidden">
-                    <div class="h-48 bg-gradient-to-br ${gradient} flex items-center justify-center">
+                    ${header ? header.card : `<div class="h-48 bg-gradient-to-br ${gradient} flex items-center justify-center">
                         ${icon}
-                    </div>
+                    </div>`}
                     <div class="p-6">
                         <div class="flex items-center gap-3 mb-3">
                             <span class="text-xs font-semibold text-brand-600 bg-brand-50 px-2.5 py-1 rounded-full">${topic.tag}</span>
@@ -499,10 +556,19 @@ function selfTest() {
   assert.strictEqual(addRelatedLink(out, "new-post", "New Post"), out, "no duplicate link");
   const bare = `<article><div class="prose"><p>Body</p></div>\n</article>`;
   assert(addRelatedLink(bare, "x", "X").includes('<p>Body</p><p>Related reading'), "falls back to end of prose");
+  const clay = headerFor("p", 'A "scene"', (f) => f === "p-1280.webp");
+  assert(clay.img.includes('srcset="/blog/images/p-1280.webp 1280w') && clay.img.includes('alt="A &quot;scene&quot;"'), "clay header uses webp srcset");
+  assert(clay.meta.includes("/blog/images/p.jpg") && clay.card.includes("aspect-ratio:16/9"), "clay og image and card");
+  assert(headerFor("p", "x", (f) => f === "p.png").img.includes("/blog/images/p.png"), "falls back to old png header");
+  assert.strictEqual(headerFor("p", "x", () => false), null, "no header: gradient card");
   console.log("self-test ok");
 }
 
 if (process.argv[2] === "--self-test") selfTest();
+else if (process.argv[2] === "--header") {
+  try { makeHeader(process.argv[3], process.argv[4]); }
+  catch (err) { console.error("Header failed:", err.message); process.exit(1); }
+}
 else main().catch((err) => {
   console.error("Error:", err.message);
   process.exit(1);
