@@ -119,8 +119,7 @@
 }
 </script>
     <link rel="icon" type="image/png" href="/assets/favicon-solvrlabs.png">
-    <link rel="preload" as="image" type="image/webp" media="(min-width: 1280px)" imagesrcset="/assets/clay/H1-hero-1280.webp 1280w, /assets/clay/H1-hero-2560.webp 2560w" imagesizes="100vw" fetchpriority="high">
-    <link rel="preload" as="image" type="image/webp" media="(max-width: 1279px)" imagesrcset="/assets/clay/H1-hero-phone-640.webp 640w, /assets/clay/H1-hero-phone-1280.webp 1280w" imagesizes="(min-width: 672px) 672px, 100vw" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/clay/H1-hero-640.webp 640w, /assets/clay/H1-hero-1280.webp 1280w, /assets/clay/H1-hero-2560.webp 2560w" imagesizes="(min-width: 1280px) 58vw, 92vw" fetchpriority="high">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -255,10 +254,11 @@
     </nav>
 
     <!-- Hero -->
-    <section class="relative overflow-hidden" style="background:#5271e0">
-        <div class="relative z-10 max-w-7xl mx-auto px-6 pt-28 pb-10 xl:max-w-none xl:mx-0 xl:pl-[6vw] xl:pb-14 xl:min-h-[clamp(640px,48vw,880px)] xl:flex xl:items-center">
-            <!-- Text stays within the left 36vw: the cover-scaled image puts Radar at about 39vw -->
-            <div class="xl:max-w-[30vw]">
+    <section class="relative overflow-hidden" style="background:#4664d6">
+        <!-- soft lighter circle behind Marco and Radar -->
+        <div class="absolute rounded-full pointer-events-none blur-2xl w-[110vw] h-[110vw] -right-[30vw] top-[38%] xl:w-[64vw] xl:h-[64vw] xl:-right-[10vw] xl:top-[14%]" style="background:#5a7de6"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 pt-28 pb-8 xl:pb-14 xl:min-h-[clamp(640px,48vw,860px)] xl:flex xl:items-center">
+            <div class="xl:max-w-[38%] 2xl:max-w-[44%]">
                 <h1 class="font-bold text-3xl sm:text-4xl xl:text-[length:clamp(2.75rem,3.4vw,4.25rem)] leading-[1.1] xl:leading-[1.1] text-white mb-6 sm:mb-8">
                     I build AI systems for businesses that don't have a tech team.
                 </h1>
@@ -276,12 +276,10 @@
                 </div>
             </div>
         </div>
-        <!-- One picture: full scene behind the text on desktop, cropped to Marco and Radar under the text below xl -->
-        <picture class="block xl:absolute xl:inset-0">
-            <source media="(min-width: 1280px)" type="image/webp" srcset="/assets/clay/H1-hero-1280.webp 1280w, /assets/clay/H1-hero-2560.webp 2560w" sizes="100vw" width="1280" height="720">
-            <source media="(min-width: 1280px)" type="image/jpeg" srcset="/assets/clay/H1-hero-1280.jpg 1280w, /assets/clay/H1-hero-2560.jpg 2560w" sizes="100vw" width="1280" height="720">
-            <source type="image/webp" srcset="/assets/clay/H1-hero-phone-640.webp 640w, /assets/clay/H1-hero-phone-1280.webp 1280w" sizes="(min-width: 672px) 672px, 100vw" width="1280" height="1015">
-            <img src="/assets/clay/H1-hero-phone-640.jpg" srcset="/assets/clay/H1-hero-phone-640.jpg 640w, /assets/clay/H1-hero-phone-1280.jpg 1280w" sizes="(min-width: 672px) 672px, 100vw" width="1280" height="1015" fetchpriority="high" alt="Clay tradesman Marco on his back under a kitchen sink fixing a pipe with a wrench, while Radar, a blue clay phone character, answers a call beside him" class="w-full max-w-2xl mx-auto h-auto xl:max-w-none xl:h-full xl:object-cover xl:object-right">
+        <!-- The sink cabinet is cut by the original frame on its right side, so the art always sits flush with the right edge -->
+        <picture class="relative block w-[92%] ml-auto sm:w-[80%] xl:absolute xl:right-0 xl:bottom-[3%] xl:w-auto xl:h-[80%]">
+            <source type="image/webp" srcset="/assets/clay/H1-hero-640.webp 640w, /assets/clay/H1-hero-1280.webp 1280w, /assets/clay/H1-hero-2560.webp 2560w" sizes="(min-width: 1280px) 58vw, 92vw">
+            <img src="/assets/clay/H1-hero-640.png" srcset="/assets/clay/H1-hero-640.png 640w, /assets/clay/H1-hero-1280.png 1280w" sizes="(min-width: 1280px) 58vw, 92vw" width="1280" height="1116" fetchpriority="high" alt="Clay tradesman Marco on his back under a kitchen sink fixing a pipe with a wrench, while Radar, a blue clay phone character, answers a call beside him" class="w-full h-auto xl:w-auto xl:h-full">
         </picture>
     </section>
 
@@ -357,20 +355,20 @@
             </div>
         </div>
 
-        <div style="background:#dbe3fc">
+        <div style="background:#e1ebff">
             <div class="max-w-6xl mx-auto px-6 py-14 lg:py-20 grid md:grid-cols-[1fr_1.15fr] gap-8 lg:gap-16 items-center">
-                <div class="reveal">
+                <div class="reveal ">
                     <h3 class="font-bold text-2xl sm:text-3xl text-brand-900 mb-3">Save hours every week</h3>
                     <p class="text-brand-900/75 text-lg leading-relaxed">Connect your existing tools and automate the work that eats your day — missed call text-backs, proposal drafts, invoice follow-ups. Set it up once; it runs on its own.</p>
                 </div>
-                <picture class="reveal reveal-delay-1 block">
+                <picture class="reveal reveal-delay-1 block ">
                     <source type="image/webp" srcset="/assets/clay/S1-save-hours-640.webp 640w, /assets/clay/S1-save-hours-1280.webp 1280w, /assets/clay/S1-save-hours-2560.webp 2560w" sizes="(min-width: 1152px) 600px, (min-width: 768px) 52vw, 100vw">
-                    <img src="/assets/clay/S1-save-hours-1280.jpg" srcset="/assets/clay/S1-save-hours-640.jpg 640w, /assets/clay/S1-save-hours-1280.jpg 1280w, /assets/clay/S1-save-hours-2560.jpg 2560w" sizes="(min-width: 1152px) 600px, (min-width: 768px) 52vw, 100vw" width="1280" height="720" loading="lazy" decoding="async" alt="Clay tradesman Marco relaxing in a folding chair with an iced tea while Tally, a clay clipboard character, sorts stacks of paperwork for him" class="w-full h-auto">
+                    <img src="/assets/clay/S1-save-hours-640.png" srcset="/assets/clay/S1-save-hours-640.png 640w, /assets/clay/S1-save-hours-1280.png 1280w" sizes="(min-width: 1152px) 600px, (min-width: 768px) 52vw, 100vw" width="1280" height="724" loading="lazy" decoding="async" alt="Clay tradesman Marco relaxing in a folding chair with an iced tea while Tally, a clay clipboard character, sorts stacks of paperwork for him" class="w-full h-auto">
                 </picture>
             </div>
         </div>
 
-        <div style="background:#172041">
+        <div style="background:#1d264e">
             <div class="max-w-6xl mx-auto px-6 py-14 lg:py-20 grid md:grid-cols-[1.15fr_1fr] gap-8 lg:gap-16 items-center">
                 <div class="reveal md:order-2">
                     <h3 class="font-bold text-2xl sm:text-3xl text-white mb-3">Never miss a customer call</h3>
@@ -378,20 +376,20 @@
                 </div>
                 <picture class="reveal reveal-delay-1 block md:order-1">
                     <source type="image/webp" srcset="/assets/clay/S2-never-miss-a-call-640.webp 640w, /assets/clay/S2-never-miss-a-call-1280.webp 1280w, /assets/clay/S2-never-miss-a-call-2560.webp 2560w" sizes="(min-width: 1152px) 600px, (min-width: 768px) 52vw, 100vw">
-                    <img src="/assets/clay/S2-never-miss-a-call-1280.jpg" srcset="/assets/clay/S2-never-miss-a-call-640.jpg 640w, /assets/clay/S2-never-miss-a-call-1280.jpg 1280w, /assets/clay/S2-never-miss-a-call-2560.jpg 2560w" sizes="(min-width: 1152px) 600px, (min-width: 768px) 52vw, 100vw" width="1280" height="720" loading="lazy" decoding="async" alt="Radar, a blue clay phone character, answering a call at a wooden desk late at night under a lamp, with a crescent moon outside and a sleepy saguaro in a pot" class="w-full h-auto">
+                    <img src="/assets/clay/S2-never-miss-a-call-640.png" srcset="/assets/clay/S2-never-miss-a-call-640.png 640w, /assets/clay/S2-never-miss-a-call-1280.png 1280w" sizes="(min-width: 1152px) 600px, (min-width: 768px) 52vw, 100vw" width="1280" height="827" loading="lazy" decoding="async" alt="Radar, a blue clay phone character, answering a call at a wooden desk late at night under a lamp, with a crescent moon and a sleepy potted saguaro nearby" class="w-full h-auto">
                 </picture>
             </div>
         </div>
 
-        <div style="background:#ebceae">
+        <div style="background:#f3e4d0">
             <div class="max-w-6xl mx-auto px-6 py-14 lg:py-20 grid md:grid-cols-[1fr_1.15fr] gap-8 lg:gap-16 items-center">
-                <div class="reveal">
+                <div class="reveal ">
                     <h3 class="font-bold text-2xl sm:text-3xl text-brand-900 mb-3">Tools built around your business</h3>
                     <p class="text-brand-900/75 text-lg leading-relaxed">Full-stack apps with AI built in — client portals, dashboards, internal tools — designed around how your business actually works, not how a template says it should.</p>
                 </div>
-                <picture class="reveal reveal-delay-1 block">
+                <picture class="reveal reveal-delay-1 block ">
                     <source type="image/webp" srcset="/assets/clay/S3-built-around-you-640.webp 640w, /assets/clay/S3-built-around-you-1280.webp 1280w, /assets/clay/S3-built-around-you-2560.webp 2560w" sizes="(min-width: 1152px) 600px, (min-width: 768px) 52vw, 100vw">
-                    <img src="/assets/clay/S3-built-around-you-1280.jpg" srcset="/assets/clay/S3-built-around-you-640.jpg 640w, /assets/clay/S3-built-around-you-1280.jpg 1280w, /assets/clay/S3-built-around-you-2560.jpg 2560w" sizes="(min-width: 1152px) 600px, (min-width: 768px) 52vw, 100vw" width="1280" height="720" loading="lazy" decoding="async" alt="Clay tradesman Marco at a woodworking bench, sanding a smartphone as if it were a piece of custom furniture" class="w-full h-auto">
+                    <img src="/assets/clay/S3-built-around-you-640.png" srcset="/assets/clay/S3-built-around-you-640.png 640w, /assets/clay/S3-built-around-you-1280.png 1280w" sizes="(min-width: 1152px) 600px, (min-width: 768px) 52vw, 100vw" width="1280" height="1111" loading="lazy" decoding="async" alt="Clay tradesman Marco at a woodworking bench, sanding a smartphone as if it were a piece of custom furniture" class="w-full h-auto">
                 </picture>
             </div>
         </div>
@@ -406,10 +404,12 @@
 
             <div class="grid md:grid-cols-3 gap-8">
                 <div class="reveal bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-                    <picture class="block" style="background:#e3e9fc">
-                        <source type="image/webp" srcset="/assets/clay/P1-discovery-call-640.webp 640w, /assets/clay/P1-discovery-call-1280.webp 1280w" sizes="(min-width: 1152px) 352px, (min-width: 768px) 30vw, 100vw">
-                        <img src="/assets/clay/P1-discovery-call-640.jpg" srcset="/assets/clay/P1-discovery-call-640.jpg 640w, /assets/clay/P1-discovery-call-1280.jpg 1280w" sizes="(min-width: 1152px) 352px, (min-width: 768px) 30vw, 100vw" width="1280" height="720" loading="lazy" decoding="async" alt="Marco and Radar talking over coffee at a small round table" class="w-full h-auto">
-                    </picture>
+                    <div class="aspect-[16/11] flex items-end justify-center px-5 pt-5" style="background:#e1ebff">
+                        <picture class="block w-full h-full">
+                            <source type="image/webp" srcset="/assets/clay/P1-discovery-call-640.webp 640w, /assets/clay/P1-discovery-call-1280.webp 1280w, /assets/clay/P1-discovery-call-2560.webp 2560w" sizes="(min-width: 1152px) 340px, (min-width: 768px) 30vw, 92vw">
+                            <img src="/assets/clay/P1-discovery-call-640.png" srcset="/assets/clay/P1-discovery-call-640.png 640w, /assets/clay/P1-discovery-call-1280.png 1280w" sizes="(min-width: 1152px) 340px, (min-width: 768px) 30vw, 92vw" width="1280" height="1042" loading="lazy" decoding="async" alt="Marco and Radar talking over coffee at a small round table" class="w-full h-full object-contain object-bottom">
+                        </picture>
+                    </div>
                     <div class="p-7">
                         <h3 class="font-bold text-brand-900 mb-1.5"><span class="text-brand-300 mr-2">01</span>Discovery Call</h3>
                         <p class="text-gray-500 text-sm leading-relaxed">We talk about your business. I identify where AI can save you time and money — no jargon, no upselling.</p>
@@ -417,10 +417,12 @@
                 </div>
 
                 <div class="reveal reveal-delay-1 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-                    <picture class="block" style="background:#476ee3">
-                        <source type="image/webp" srcset="/assets/clay/P2-build-and-test-640.webp 640w, /assets/clay/P2-build-and-test-1280.webp 1280w" sizes="(min-width: 1152px) 352px, (min-width: 768px) 30vw, 100vw">
-                        <img src="/assets/clay/P2-build-and-test-640.jpg" srcset="/assets/clay/P2-build-and-test-640.jpg 640w, /assets/clay/P2-build-and-test-1280.jpg 1280w" sizes="(min-width: 1152px) 352px, (min-width: 768px) 30vw, 100vw" width="1280" height="720" loading="lazy" decoding="async" alt="Radar in a yellow hard hat tightening a bolt on a gear machine while Tally the clipboard holds up a checklist" class="w-full h-auto">
-                    </picture>
+                    <div class="aspect-[16/11] flex items-end justify-center px-5 pt-5" style="background:#f3e4d0">
+                        <picture class="block w-full h-full">
+                            <source type="image/webp" srcset="/assets/clay/P2-build-and-test-640.webp 640w, /assets/clay/P2-build-and-test-1280.webp 1280w, /assets/clay/P2-build-and-test-2560.webp 2560w" sizes="(min-width: 1152px) 340px, (min-width: 768px) 30vw, 92vw">
+                            <img src="/assets/clay/P2-build-and-test-640.png" srcset="/assets/clay/P2-build-and-test-640.png 640w, /assets/clay/P2-build-and-test-1280.png 1280w" sizes="(min-width: 1152px) 340px, (min-width: 768px) 30vw, 92vw" width="1280" height="710" loading="lazy" decoding="async" alt="Radar in a yellow hard hat tightening a bolt on a gear machine while Tally the clipboard holds up a checklist" class="w-full h-full object-contain object-bottom">
+                        </picture>
+                    </div>
                     <div class="p-7">
                         <h3 class="font-bold text-brand-900 mb-1.5"><span class="text-brand-300 mr-2">02</span>Build &amp; Test</h3>
                         <p class="text-gray-500 text-sm leading-relaxed">I build the automation or software. You see progress weekly and test everything before it goes live.</p>
@@ -428,10 +430,13 @@
                 </div>
 
                 <div class="reveal reveal-delay-2 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-                    <picture class="block" style="background:#ebd4b9">
-                        <source type="image/webp" srcset="/assets/clay/P3-launch-640.webp 640w, /assets/clay/P3-launch-1280.webp 1280w" sizes="(min-width: 1152px) 352px, (min-width: 768px) 30vw, 100vw">
-                        <img src="/assets/clay/P3-launch-640.jpg" srcset="/assets/clay/P3-launch-640.jpg 640w, /assets/clay/P3-launch-1280.jpg 1280w" sizes="(min-width: 1152px) 352px, (min-width: 768px) 30vw, 100vw" width="1280" height="720" loading="lazy" decoding="async" alt="Radar and Tally waving from a red toolbox rocket as it lifts off in a puff of clay smoke" class="w-full h-auto">
-                    </picture>
+                    <!-- smoke trail is cut by the original frame, so it starts at the card edge -->
+                    <div class="aspect-[16/11] flex items-end justify-start pr-5 pt-5" style="background:#1d264e">
+                        <picture class="block w-full h-full">
+                            <source type="image/webp" srcset="/assets/clay/P3-launch-640.webp 640w, /assets/clay/P3-launch-1280.webp 1280w, /assets/clay/P3-launch-2560.webp 2560w" sizes="(min-width: 1152px) 340px, (min-width: 768px) 30vw, 92vw">
+                            <img src="/assets/clay/P3-launch-640.png" srcset="/assets/clay/P3-launch-640.png 640w, /assets/clay/P3-launch-1280.png 1280w" sizes="(min-width: 1152px) 340px, (min-width: 768px) 30vw, 92vw" width="1280" height="768" loading="lazy" decoding="async" alt="Radar and Tally waving from a red toolbox rocket as it lifts off in a puff of clay smoke" class="w-full h-full object-contain object-left-bottom">
+                        </picture>
+                    </div>
                     <div class="p-7">
                         <h3 class="font-bold text-brand-900 mb-1.5"><span class="text-brand-300 mr-2">03</span>Launch &amp; Support</h3>
                         <p class="text-gray-500 text-sm leading-relaxed">Go live. I monitor the system, fix issues, and add new automations as your business evolves.</p>
@@ -442,9 +447,9 @@
     </section>
 
     <!-- TaskLine — Featured Product -->
-    <div id="work" style="background:#4b6ddd">
-        <div class="max-w-6xl mx-auto px-6 py-16 lg:py-20 grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-14 items-center">
-            <div class="reveal">
+    <div id="work" class="relative overflow-hidden" style="background:#4664d6">
+        <div class="relative max-w-6xl mx-auto px-6 pt-16 lg:pt-20 grid lg:grid-cols-[1.3fr_1fr] gap-6 lg:gap-14 items-end">
+            <div class="reveal pb-4 lg:pb-20 self-center">
                 <p class="flex items-center gap-3 text-white font-bold text-xl">
                     <img src="assets/TaskLine-Logo.png" alt="" width="40" height="40" class="w-10 h-10 rounded-lg">
                     TaskLine
@@ -466,10 +471,14 @@
                 </div>
                 <p class="text-sm text-white/90 mt-4">Free forever · No credit card · Set up in under two minutes</p>
             </div>
-            <picture class="reveal reveal-delay-1 block">
-                <source type="image/webp" srcset="/assets/clay/T1-taskline-640.webp 640w, /assets/clay/T1-taskline-1280.webp 1280w, /assets/clay/T1-taskline-2560.webp 2560w" sizes="(min-width: 1152px) 600px, (min-width: 1024px) 52vw, 100vw">
-                <img src="/assets/clay/T1-taskline-1280.jpg" srcset="/assets/clay/T1-taskline-640.jpg 640w, /assets/clay/T1-taskline-1280.jpg 1280w, /assets/clay/T1-taskline-2560.jpg 2560w" sizes="(min-width: 1152px) 600px, (min-width: 1024px) 52vw, 100vw" width="1280" height="720" loading="lazy" decoding="async" alt="Clay tradesman Marco on a job site talking on his phone, with Tally the clipboard riding in his shirt pocket" class="w-full h-auto">
-            </picture>
+            <!-- Marco stands on the band's bottom edge, in front of a lighter circle -->
+            <div class="relative flex justify-center">
+                <div class="absolute rounded-full w-[min(88%,420px)] aspect-square bottom-[12%]" style="background:#5a7de6"></div>
+                <picture class="reveal reveal-delay-1 relative block w-[230px] lg:w-[300px]">
+                    <source type="image/webp" srcset="/assets/clay/T1-taskline-640.webp 640w, /assets/clay/T1-taskline-1280.webp 1280w, /assets/clay/T1-taskline-1662.webp 1662w" sizes="(min-width: 1024px) 300px, 230px">
+                    <img src="/assets/clay/T1-taskline-640.png" srcset="/assets/clay/T1-taskline-640.png 640w, /assets/clay/T1-taskline-1280.png 1280w" sizes="(min-width: 1024px) 300px, 230px" width="1280" height="2196" loading="lazy" decoding="async" alt="Clay tradesman Marco talking on his phone, with Tally the clipboard riding in his shirt pocket" class="w-full h-auto">
+                </picture>
+            </div>
         </div>
     </div>
     <section class="relative py-24 bg-gradient-to-b from-brand-50/50 via-white to-brand-50/30 overflow-hidden">
@@ -863,7 +872,7 @@
     </section>
 
     <!-- CTA Banner -->
-    <section class="pt-20 overflow-hidden" style="background:#1c285a">
+    <section class="relative pt-20 overflow-hidden" style="background:#1d264e">
         <div class="max-w-6xl mx-auto px-6 text-center">
             <h2 class="reveal font-bold text-3xl sm:text-4xl text-white mb-4">Have a workflow that's eating your time?</h2>
             <p class="reveal reveal-delay-1 text-brand-200 text-lg max-w-xl mx-auto mb-8">Let's talk about what AI can automate for your business. No pitch deck — just an honest conversation about what's possible.</p>
@@ -872,10 +881,14 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
             </a>
         </div>
-        <picture class="block max-w-[1100px] mx-auto mt-6 sm:mt-10">
-            <source type="image/webp" srcset="/assets/clay/C1-closing-640.webp 640w, /assets/clay/C1-closing-1280.webp 1280w, /assets/clay/C1-closing-2560.webp 2560w" sizes="(min-width: 1100px) 1100px, 100vw">
-            <img src="/assets/clay/C1-closing-1280.jpg" srcset="/assets/clay/C1-closing-640.jpg 640w, /assets/clay/C1-closing-1280.jpg 1280w, /assets/clay/C1-closing-2560.jpg 2560w" sizes="(min-width: 1100px) 1100px, 100vw" width="1280" height="720" loading="lazy" decoding="async" alt="Marco and Radar fist-bumping in the Arizona desert at dusk, with saguaros and a low coral sun behind them" class="w-full h-auto">
-        </picture>
+        <!-- coral sun as the one accent, Marco and Radar standing on the section's bottom edge -->
+        <div class="relative max-w-[640px] mx-auto mt-10 px-6">
+            <div class="absolute left-1/2 -translate-x-1/2 top-[6%] w-[46%] aspect-square rounded-full" style="background:#e2553a"></div>
+            <picture class="relative block">
+                <source type="image/webp" srcset="/assets/clay/C1-closing-640.webp 640w, /assets/clay/C1-closing-1280.webp 1280w, /assets/clay/C1-closing-2560.webp 2560w" sizes="(min-width: 640px) 592px, 92vw">
+                <img src="/assets/clay/C1-closing-640.png" srcset="/assets/clay/C1-closing-640.png 640w, /assets/clay/C1-closing-1280.png 1280w" sizes="(min-width: 640px) 592px, 92vw" width="1280" height="899" loading="lazy" decoding="async" alt="Marco and Radar fist-bumping, kneeling side by side" class="w-full h-auto">
+            </picture>
+        </div>
     </section>
 
     <!-- Footer -->
