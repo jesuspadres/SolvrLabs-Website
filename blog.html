@@ -70,6 +70,7 @@
         .blog-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
         .blog-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px -8px rgba(90,125,230,0.15); }
     </style>
+    <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/clay/BL1-blog-hero-640.webp 640w, /assets/clay/BL1-blog-hero-1280.webp 1280w, /assets/clay/BL1-blog-hero-2412.webp 2412w" imagesizes="(min-width: 1152px) 540px, (min-width: 1024px) 46vw, 92vw" fetchpriority="high">
 </head>
 <body class="bg-white text-gray-900 overflow-x-hidden">
 
@@ -129,13 +130,22 @@
     </nav>
 
     <!-- Hero -->
-    <section class="pt-32 pb-16 bg-brand-50/50">
-        <div class="max-w-6xl mx-auto px-6 text-center">
-            <span class="text-sm font-semibold text-brand-600 uppercase tracking-wider">Blog</span>
-            <h1 class="font-bold text-4xl sm:text-5xl text-brand-900 mt-3 mb-5">Build Log</h1>
-            <p class="text-gray-500 text-lg max-w-2xl mx-auto leading-relaxed">
-                What I'm building, the problems I'm solving, and the tools I'm using to do it. No fluff &mdash; just real notes from the trenches.
-            </p>
+    <section class="relative overflow-hidden pt-28 pb-12 lg:pt-32 lg:pb-16" style="background:#e1ebff">
+        <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div class="text-center lg:text-left">
+                <span class="text-sm font-semibold text-brand-600 uppercase tracking-wider">Blog</span>
+                <h1 class="font-bold text-4xl sm:text-5xl text-brand-900 mt-3 mb-5">Build Log</h1>
+                <p class="text-gray-500 text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    What I'm building, the problems I'm solving, and the tools I'm using to do it. No fluff &mdash; just real notes from the trenches.
+                </p>
+            </div>
+            <div class="relative ">
+                <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] aspect-square rounded-full blur-2xl pointer-events-none" style="background:#f0f5ff"></div>
+                <picture class="relative block">
+                    <source type="image/webp" srcset="/assets/clay/BL1-blog-hero-640.webp 640w, /assets/clay/BL1-blog-hero-1280.webp 1280w, /assets/clay/BL1-blog-hero-2412.webp 2412w" sizes="(min-width: 1152px) 540px, (min-width: 1024px) 46vw, 92vw">
+                    <img src="/assets/clay/BL1-blog-hero-640.png" srcset="/assets/clay/BL1-blog-hero-640.png 640w, /assets/clay/BL1-blog-hero-1280.png 1280w" sizes="(min-width: 1152px) 540px, (min-width: 1024px) 46vw, 92vw" width="1280" height="1226" fetchpriority="high" alt="Tally the clipboard reading on a stack of books while Radar stands beside with a coffee mug and a phone" class="w-full h-auto lg:w-auto lg:max-w-full lg:max-h-[72vh] lg:mx-auto">
+                </picture>
+            </div>
         </div>
     </section>
 

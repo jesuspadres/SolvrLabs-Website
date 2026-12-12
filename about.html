@@ -83,6 +83,7 @@
         .burger.active span:nth-child(2) { opacity:0; }
         .burger.active span:nth-child(3) { transform:rotate(-45deg) translate(5px,-5px); }
     </style>
+    <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/clay/AB1-about-hero-640.webp 640w, /assets/clay/AB1-about-hero-1280.webp 1280w, /assets/clay/AB1-about-hero-2560.webp 2560w" imagesizes="(min-width: 1152px) 540px, (min-width: 1024px) 46vw, 92vw" fetchpriority="high">
 </head>
 <body class="bg-white text-gray-900 overflow-x-hidden">
 
@@ -142,13 +143,22 @@
     </nav>
 
     <!-- Hero -->
-    <section class="pt-32 pb-16 bg-brand-50/50">
-        <div class="max-w-6xl mx-auto px-6 text-center">
-            <span class="text-sm font-semibold text-brand-600 uppercase tracking-wider">About</span>
-            <h1 class="font-bold text-4xl sm:text-5xl text-brand-900 mt-3 mb-5">The Person Behind Solvr Labs</h1>
-            <p class="text-gray-500 text-lg max-w-2xl mx-auto leading-relaxed">
-                Full-stack developer and AI integration specialist. I build systems that let businesses automate the work they shouldn't be doing manually.
-            </p>
+    <section class="relative overflow-hidden pt-28 pb-12 lg:pt-32 lg:pb-16" style="background:#e1ebff">
+        <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div class="text-center lg:text-left">
+                <span class="text-sm font-semibold text-brand-600 uppercase tracking-wider">About</span>
+                <h1 class="font-bold text-4xl sm:text-5xl text-brand-900 mt-3 mb-5">The Person Behind Solvr Labs</h1>
+                <p class="text-gray-500 text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    Full-stack developer and AI integration specialist. I build systems that let businesses automate the work they shouldn't be doing manually.
+                </p>
+            </div>
+            <div class="relative ">
+                <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] aspect-square rounded-full blur-2xl pointer-events-none" style="background:#f0f5ff"></div>
+                <picture class="relative block">
+                    <source type="image/webp" srcset="/assets/clay/AB1-about-hero-640.webp 640w, /assets/clay/AB1-about-hero-1280.webp 1280w, /assets/clay/AB1-about-hero-2560.webp 2560w" sizes="(min-width: 1152px) 540px, (min-width: 1024px) 46vw, 92vw">
+                    <img src="/assets/clay/AB1-about-hero-640.png" srcset="/assets/clay/AB1-about-hero-640.png 640w, /assets/clay/AB1-about-hero-1280.png 1280w" sizes="(min-width: 1152px) 540px, (min-width: 1024px) 46vw, 92vw" width="1280" height="912" fetchpriority="high" alt="Marco, Radar and Tally gathered around a wooden workbench with blueprints, tools and a potted cactus" class="w-full h-auto lg:w-auto lg:max-w-full lg:max-h-[72vh] lg:mx-auto">
+                </picture>
+            </div>
         </div>
     </section>
 

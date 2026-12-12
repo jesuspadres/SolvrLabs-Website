@@ -84,6 +84,7 @@
         .faq-icon { transition:transform 0.3s ease; }
         html { overflow-x: clip; }
     </style>
+    <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/clay/SV1-services-hero-640.webp 640w, /assets/clay/SV1-services-hero-1280.webp 1280w, /assets/clay/SV1-services-hero-2560.webp 2560w" imagesizes="(min-width: 1152px) 540px, (min-width: 1024px) 46vw, 92vw" fetchpriority="high">
 </head>
 <body class="bg-white text-gray-900 overflow-x-hidden">
 
@@ -143,13 +144,22 @@
     </nav>
 
     <!-- Hero -->
-    <section class="pt-32 pb-16 bg-brand-50/50">
-        <div class="max-w-6xl mx-auto px-6 text-center">
-            <span class="text-sm font-semibold text-brand-600 uppercase tracking-wider">Services</span>
-            <h1 class="font-bold text-4xl sm:text-5xl text-brand-900 mt-3 mb-5">AI Integration Services</h1>
-            <p class="text-gray-500 text-lg max-w-2xl mx-auto leading-relaxed">
-                I help businesses plug AI into their existing workflows — no rip-and-replace, no 6-month projects. Just smart automation that works with what you already have.
-            </p>
+    <section class="relative overflow-hidden pt-28 pb-12 lg:pt-32 lg:pb-16" style="background:#e1ebff">
+        <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div class="text-center lg:text-left">
+                <span class="text-sm font-semibold text-brand-600 uppercase tracking-wider">Services</span>
+                <h1 class="font-bold text-4xl sm:text-5xl text-brand-900 mt-3 mb-5">AI Integration Services</h1>
+                <p class="text-gray-500 text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    I help businesses plug AI into their existing workflows — no rip-and-replace, no 6-month projects. Just smart automation that works with what you already have.
+                </p>
+            </div>
+            <div class="relative ">
+                <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] aspect-square rounded-full blur-2xl pointer-events-none" style="background:#f0f5ff"></div>
+                <picture class="relative block">
+                    <source type="image/webp" srcset="/assets/clay/SV1-services-hero-640.webp 640w, /assets/clay/SV1-services-hero-1280.webp 1280w, /assets/clay/SV1-services-hero-2560.webp 2560w" sizes="(min-width: 1152px) 540px, (min-width: 1024px) 46vw, 92vw">
+                    <img src="/assets/clay/SV1-services-hero-640.png" srcset="/assets/clay/SV1-services-hero-640.png 640w, /assets/clay/SV1-services-hero-1280.png 1280w" sizes="(min-width: 1152px) 540px, (min-width: 1024px) 46vw, 92vw" width="1280" height="972" fetchpriority="high" alt="Clay tradesman Marco standing with arms crossed between Radar, the blue phone character, and Tally, the clipboard character" class="w-full h-auto lg:w-auto lg:max-w-full lg:max-h-[72vh] lg:mx-auto">
+                </picture>
+            </div>
         </div>
     </section>
 

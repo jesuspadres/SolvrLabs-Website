@@ -109,6 +109,7 @@
         .tilt-card .tilt-shine { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; z-index: 10; background: radial-gradient(600px circle at var(--shine-x, 50%) var(--shine-y, 50%), rgba(255,255,255,0.15), transparent 40%); }
         .tilt-card:hover .tilt-shine { opacity: 1; }
     </style>
+    <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/clay/AR1-agent-ready-hero-640.webp 640w, /assets/clay/AR1-agent-ready-hero-1280.webp 1280w, /assets/clay/AR1-agent-ready-hero-2560.webp 2560w" imagesizes="(min-width: 1024px) 56vw, 92vw" fetchpriority="high">
 </head>
 <body class="bg-white text-gray-900 overflow-x-hidden">
 
@@ -168,8 +169,7 @@
     </nav>
 
     <!-- Hero -->
-    <section class="relative min-h-0 lg:min-h-[calc(100vh-250px)] flex items-center bg-white overflow-hidden">
-        <div class="absolute top-0 right-0 w-[400px] h-[400px] sm:w-[700px] sm:h-[700px] bg-brand-100/50 rounded-full blur-3xl -translate-y-1/3 translate-x-1/4 pointer-events-none"></div>
+    <section class="relative min-h-0 lg:min-h-[calc(100vh-250px)] flex items-center overflow-hidden" style="background:#e1ebff">
         <div class="relative max-w-[90rem] mx-auto px-6 sm:px-10 pt-24 pb-10 sm:pt-24 lg:pt-20 lg:pb-14 w-full">
             <div class="grid lg:grid-cols-5 gap-8 lg:gap-10 items-center">
                 <!-- Text -->
@@ -198,71 +198,12 @@
                     </div>
                 </div>
 
-                <!-- Animated agent chat mockup -->
-                <div class="relative lg:col-span-3 tilt-wrapper">
-                    <div id="hero-render" class="tilt-card relative bg-white rounded-2xl shadow-2xl shadow-gray-200/60 border border-gray-200/80 overflow-hidden max-w-2xl mx-auto">
-                        <div class="tilt-shine"></div>
-                        <!-- Header -->
-                        <div class="flex items-center justify-between px-5 py-3.5 border-b border-gray-100 bg-gray-50/70">
-                            <div class="flex items-center gap-2.5">
-                                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-emerald-500 flex items-center justify-center">
-                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                                </div>
-                                <div>
-                                    <p class="text-sm font-semibold text-gray-900">AI Assistant</p>
-                                    <p class="text-[11px] text-gray-400">Acting on your behalf</p>
-                                </div>
-                            </div>
-                            <span class="text-[10px] font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Agent mode</span>
-                        </div>
-
-                        <div class="p-4 sm:p-5 space-y-3 bg-white">
-                            <!-- User request -->
-                            <div class="notif-card notif-1 flex justify-end">
-                                <div class="max-w-[85%] bg-brand-600 text-white text-sm leading-relaxed rounded-2xl rounded-br-md px-4 py-2.5">
-                                    My water heater is leaking. Find a plumber near Tucson who can come today and book whoever&rsquo;s available.
-                                </div>
-                            </div>
-
-                            <!-- Agent working -->
-                            <div class="notif-card notif-2 flex items-center gap-2 text-xs text-gray-400 pl-1">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                                Checking 3 local plumbers
-                                <span class="inline-flex gap-0.5"><span class="typing-dot w-1 h-1 bg-gray-400 rounded-full"></span><span class="typing-dot w-1 h-1 bg-gray-400 rounded-full"></span><span class="typing-dot w-1 h-1 bg-gray-400 rounded-full"></span></span>
-                            </div>
-
-                            <!-- Results -->
-                            <div class="notif-card notif-3 flex items-start gap-3 rounded-xl border border-gray-100 bg-gray-50/60 px-3.5 py-2.5">
-                                <div class="w-6 h-6 rounded-full bg-red-50 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3.5 h-3.5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg></div>
-                                <div class="min-w-0">
-                                    <p class="text-sm font-semibold text-gray-800">Plumber A <span class="font-normal text-gray-400">&middot; skipped</span></p>
-                                    <p class="text-xs text-gray-500">Hours and service area are inside an image. Couldn&rsquo;t confirm they cover Tucson.</p>
-                                </div>
-                            </div>
-                            <div class="notif-card notif-4 flex items-start gap-3 rounded-xl border border-gray-100 bg-gray-50/60 px-3.5 py-2.5">
-                                <div class="w-6 h-6 rounded-full bg-red-50 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3.5 h-3.5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg></div>
-                                <div class="min-w-0">
-                                    <p class="text-sm font-semibold text-gray-800">Plumber B <span class="font-normal text-gray-400">&middot; skipped</span></p>
-                                    <p class="text-xs text-gray-500">No online booking or quote form. Says &ldquo;call for availability.&rdquo;</p>
-                                </div>
-                            </div>
-                            <div class="notif-card notif-5 flex items-start gap-3 rounded-xl border border-emerald-100 bg-emerald-50/50 px-3.5 py-2.5">
-                                <div class="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0 mt-0.5"><svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div>
-                                <div class="min-w-0">
-                                    <p class="text-sm font-semibold text-gray-800">Plumber C <span class="font-normal text-emerald-600">&middot; selected</span></p>
-                                    <p class="text-xs text-gray-500">Serves Tucson, same-day slots listed, water heater repair priced, booking page works.</p>
-                                </div>
-                            </div>
-
-                            <!-- Agent reply -->
-                            <div class="notif-card notif-6 flex justify-start">
-                                <div class="max-w-[85%] bg-gray-100 text-gray-800 text-sm leading-relaxed rounded-2xl rounded-bl-md px-4 py-2.5">
-                                    Booked <span class="font-semibold">Plumber C</span> for today, 2:30&ndash;4:30 PM. Confirmation is in your email.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="text-center text-xs text-gray-400 mt-4">Illustration. Plumbers A&ndash;C are examples, not real businesses.</p>
+                <div class="relative lg:col-span-3">
+                    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] aspect-square rounded-full blur-2xl pointer-events-none" style="background:#f0f5ff"></div>
+                    <picture class="relative block">
+                        <source type="image/webp" srcset="/assets/clay/AR1-agent-ready-hero-640.webp 640w, /assets/clay/AR1-agent-ready-hero-1280.webp 1280w, /assets/clay/AR1-agent-ready-hero-2560.webp 2560w" sizes="(min-width: 1024px) 56vw, 92vw">
+                        <img src="/assets/clay/AR1-agent-ready-hero-640.png" srcset="/assets/clay/AR1-agent-ready-hero-640.png 640w, /assets/clay/AR1-agent-ready-hero-1280.png 1280w" sizes="(min-width: 1024px) 56vw, 92vw" width="1280" height="670" fetchpriority="high" alt="Radar on a stack of books holding a magnifying glass, Marco waving, and a white work van with a ladder on top" class="w-full h-auto lg:w-auto lg:max-w-full lg:max-h-[72vh] lg:mx-auto">
+                    </picture>
                 </div>
             </div>
         </div>
@@ -366,12 +307,16 @@
     </section>
 
     <!-- How It Works -->
-    <section class="py-24 bg-brand-50/50">
+    <section class="py-24" style="background:#1d264e">
         <div class="max-w-6xl mx-auto px-6">
             <div class="text-center mb-14">
-                <span class="reveal text-sm font-semibold text-brand-600 uppercase tracking-wider">How It Works</span>
-                <h2 class="reveal reveal-delay-1 font-bold text-3xl sm:text-4xl text-brand-900 mt-3 mb-4">See what AI sees, then fix it</h2>
-                <p class="reveal reveal-delay-2 text-gray-500 text-lg max-w-xl mx-auto">Three steps. You get a written report before any work starts.</p>
+                <picture class="reveal block max-w-[380px] mx-auto mb-8">
+                    <source type="image/webp" srcset="/assets/clay/AR2-audit-and-fix-640.webp 640w, /assets/clay/AR2-audit-and-fix-1280.webp 1280w, /assets/clay/AR2-audit-and-fix-2146.webp 2146w" sizes="(min-width: 640px) 380px, 80vw">
+                    <img src="/assets/clay/AR2-audit-and-fix-640.png" srcset="/assets/clay/AR2-audit-and-fix-640.png 640w, /assets/clay/AR2-audit-and-fix-1280.png 1280w" sizes="(min-width: 640px) 380px, 80vw" width="1280" height="1092" loading="lazy" decoding="async" alt="Tally the clipboard ticking off a checklist on an easel with a big pencil" class="w-full h-auto">
+                </picture>
+                <span class="reveal text-sm font-semibold text-brand-300 uppercase tracking-wider">How It Works</span>
+                <h2 class="reveal reveal-delay-1 font-bold text-3xl sm:text-4xl text-white mt-3 mb-4">See what AI sees, then fix it</h2>
+                <p class="reveal reveal-delay-2 text-brand-200 text-lg max-w-xl mx-auto">Three steps. You get a written report before any work starts.</p>
             </div>
 
             <div class="reveal grid md:grid-cols-3 gap-8 relative">

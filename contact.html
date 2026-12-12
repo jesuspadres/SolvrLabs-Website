@@ -79,6 +79,7 @@
             .calendly-inline-widget { height: 750px !important; }
         }
     </style>
+    <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/clay/CT1-contact-hero-640.webp 640w, /assets/clay/CT1-contact-hero-1280.webp 1280w, /assets/clay/CT1-contact-hero-2560.webp 2560w" imagesizes="(min-width: 1152px) 540px, (min-width: 1024px) 46vw, 92vw" fetchpriority="high">
 </head>
 <body class="bg-white text-gray-900 overflow-x-hidden">
 
@@ -138,13 +139,22 @@
     </nav>
 
     <!-- Hero -->
-    <section class="pt-32 pb-16 bg-brand-50/50">
-        <div class="max-w-6xl mx-auto px-6 text-center">
-            <span class="text-sm font-semibold text-brand-600 uppercase tracking-wider">Let's Talk</span>
-            <h1 class="font-bold text-4xl sm:text-5xl text-brand-900 mt-3 mb-5">Get In Touch</h1>
-            <p class="text-gray-500 text-lg max-w-2xl mx-auto leading-relaxed">
-                Tell me about your business and what's taking up too much of your time. I'll tell you honestly if AI can help.
-            </p>
+    <section class="relative overflow-hidden pt-28 pb-12 lg:pt-32 lg:pb-16" style="background:#e1ebff">
+        <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div class="text-center lg:text-left">
+                <span class="text-sm font-semibold text-brand-600 uppercase tracking-wider">Let's Talk</span>
+                <h1 class="font-bold text-4xl sm:text-5xl text-brand-900 mt-3 mb-5">Get In Touch</h1>
+                <p class="text-gray-500 text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    Tell me about your business and what's taking up too much of your time. I'll tell you honestly if AI can help.
+                </p>
+            </div>
+            <div class="relative ">
+                <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] aspect-square rounded-full blur-2xl pointer-events-none" style="background:#f0f5ff"></div>
+                <picture class="relative block">
+                    <source type="image/webp" srcset="/assets/clay/CT1-contact-hero-640.webp 640w, /assets/clay/CT1-contact-hero-1280.webp 1280w, /assets/clay/CT1-contact-hero-2560.webp 2560w" sizes="(min-width: 1152px) 540px, (min-width: 1024px) 46vw, 92vw">
+                    <img src="/assets/clay/CT1-contact-hero-640.png" srcset="/assets/clay/CT1-contact-hero-640.png 640w, /assets/clay/CT1-contact-hero-1280.png 1280w" sizes="(min-width: 1152px) 540px, (min-width: 1024px) 46vw, 92vw" width="1280" height="901" fetchpriority="high" alt="Radar holding a phone handset and Tally the clipboard holding a pencil, both smiling and ready to help" class="w-full h-auto lg:w-auto lg:max-w-full lg:max-h-[72vh] lg:mx-auto">
+                </picture>
+            </div>
         </div>
     </section>
 

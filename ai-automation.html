@@ -115,6 +115,7 @@
         /* Industry tabs */
         .ind-panel { transition: opacity 0.3s ease, transform 0.3s ease; }
     </style>
+    <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/clay/AA1-ai-automation-hero-640.webp 640w, /assets/clay/AA1-ai-automation-hero-1280.webp 1280w, /assets/clay/AA1-ai-automation-hero-2560.webp 2560w" imagesizes="(min-width: 1024px) 56vw, 92vw" fetchpriority="high">
 </head>
 <body class="bg-white text-gray-900 overflow-x-hidden">
 
@@ -174,8 +175,7 @@
     </nav>
 
     <!-- Hero -->
-    <section class="relative min-h-0 lg:min-h-[calc(100vh-250px)] flex items-center bg-white overflow-hidden">
-        <div class="absolute top-0 right-0 w-[400px] h-[400px] sm:w-[700px] sm:h-[700px] bg-brand-100/50 rounded-full blur-3xl -translate-y-1/3 translate-x-1/4 pointer-events-none"></div>
+    <section class="relative min-h-0 lg:min-h-[calc(100vh-250px)] flex items-center overflow-hidden" style="background:#e1ebff">
         <div class="relative max-w-[90rem] mx-auto px-6 sm:px-10 pt-24 pb-10 sm:pt-24 lg:pt-20 lg:pb-14 w-full">
             <div class="grid lg:grid-cols-5 gap-8 lg:gap-10 items-center">
                 <!-- Text -->
@@ -204,144 +204,25 @@
                     </div>
                 </div>
 
-                <!-- Animated Workflow Mockup -->
-                <div class="relative lg:col-span-3 lg:scale-105 lg:origin-center tilt-wrapper">
-                    <div id="hero-render" class="tilt-card relative bg-white rounded-2xl shadow-2xl shadow-gray-200/60 border border-gray-200/80 overflow-hidden">
-                        <div class="tilt-shine"></div>
-                        <!-- Browser chrome -->
-                        <div class="flex items-center gap-2 px-5 py-3 bg-gray-50 border-b border-gray-100">
-                            <div class="w-3 h-3 rounded-full bg-red-300"></div>
-                            <div class="w-3 h-3 rounded-full bg-yellow-300"></div>
-                            <div class="w-3 h-3 rounded-full bg-green-300"></div>
-                            <div class="ml-3 flex-1 bg-white rounded-md px-3 py-1.5 border border-gray-200 text-[11px] text-gray-400 font-mono">workflows.solvrlabs.com</div>
-                        </div>
-
-                        <div class="p-4 sm:p-8 bg-gradient-to-br from-slate-50 to-white">
-                            <!-- Header -->
-                            <div class="flex items-center justify-between mb-6">
-                                <div>
-                                    <div class="text-xs font-semibold text-brand-600 uppercase tracking-wider">Live Workflow</div>
-                                    <div class="text-base font-bold text-gray-900 mt-1">New Lead &rarr; Qualify &rarr; Proposal &rarr; Booked</div>
-                                </div>
-                                <div class="flex items-center gap-1.5 px-2.5 py-1 bg-green-50 border border-green-200 rounded-full">
-                                    <div class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
-                                    <span class="text-[10px] font-semibold text-green-700">Active</span>
-                                </div>
-                            </div>
-
-                            <!-- Flow nodes -->
-                            <div class="flex items-center gap-0 mb-6">
-                                <!-- Node 1: Trigger -->
-                                <div class="flow-node flow-node-1 flex-1 min-w-0">
-                                    <div class="bg-white rounded-lg border border-gray-200 p-2 sm:p-3 shadow-sm">
-                                        <div class="flex items-center gap-1.5 sm:gap-2.5">
-                                            <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-orange-50 flex items-center justify-center flex-shrink-0">
-                                                <svg class="w-3 h-3 sm:w-4 sm:h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-                                            </div>
-                                            <div class="min-w-0 hidden sm:block">
-                                                <div class="text-[11px] font-semibold text-gray-800 truncate">Form Submit</div>
-                                                <div class="text-[10px] text-gray-400 truncate">Trigger</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="flow-connector flow-connector-1 w-3 sm:w-8 h-[2px] flex-shrink-0 opacity-0" style="animation: connectorFlow 2s linear infinite, nodeActivate 0.3s ease-out 0.6s forwards;"></div>
-                                <!-- Node 2: AI Qualify -->
-                                <div class="flow-node flow-node-2 flex-1 min-w-0">
-                                    <div class="bg-white rounded-lg border border-brand-200 p-2 sm:p-3 shadow-sm ring-1 ring-brand-100">
-                                        <div class="flex items-center gap-1.5 sm:gap-2.5">
-                                            <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-brand-50 flex items-center justify-center flex-shrink-0">
-                                                <svg class="w-3 h-3 sm:w-4 sm:h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
-                                            </div>
-                                            <div class="min-w-0 hidden sm:block">
-                                                <div class="text-[11px] font-semibold text-gray-800 truncate">AI Qualifies</div>
-                                                <div class="text-[10px] text-gray-400 truncate">Claude API</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="flow-connector flow-connector-2 w-3 sm:w-8 h-[2px] flex-shrink-0 opacity-0" style="animation: connectorFlow 2s linear infinite, nodeActivate 0.3s ease-out 1.2s forwards;"></div>
-                                <!-- Node 3: Proposal -->
-                                <div class="flow-node flow-node-3 flex-1 min-w-0">
-                                    <div class="bg-white rounded-lg border border-gray-200 p-2 sm:p-3 shadow-sm">
-                                        <div class="flex items-center gap-1.5 sm:gap-2.5">
-                                            <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-emerald-50 flex items-center justify-center flex-shrink-0">
-                                                <svg class="w-3 h-3 sm:w-4 sm:h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                                            </div>
-                                            <div class="min-w-0 hidden sm:block">
-                                                <div class="text-[11px] font-semibold text-gray-800 truncate">Proposal Sent</div>
-                                                <div class="text-[10px] text-gray-400 truncate">Auto-generated</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="flow-connector flow-connector-3 w-3 sm:w-8 h-[2px] flex-shrink-0 opacity-0" style="animation: connectorFlow 2s linear infinite, nodeActivate 0.3s ease-out 1.8s forwards;"></div>
-                                <!-- Node 4: Booked -->
-                                <div class="flow-node flow-node-4 flex-1 min-w-0">
-                                    <div class="bg-white rounded-lg border border-gray-200 p-2 sm:p-3 shadow-sm">
-                                        <div class="flex items-center gap-1.5 sm:gap-2.5">
-                                            <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-purple-50 flex items-center justify-center flex-shrink-0">
-                                                <svg class="w-3 h-3 sm:w-4 sm:h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                                            </div>
-                                            <div class="min-w-0 hidden sm:block">
-                                                <div class="text-[11px] font-semibold text-gray-800 truncate">Job Booked</div>
-                                                <div class="text-[10px] text-gray-400 truncate">Cal.com</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Activity log -->
-                            <div class="bg-white rounded-lg border border-gray-100 divide-y divide-gray-50">
-                                <div class="notif-card notif-1 flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-3">
-                                    <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-orange-50 flex items-center justify-center flex-shrink-0">
-                                        <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-                                    </div>
-                                    <div class="flex-1 min-w-0">
-                                        <div class="text-[10px] sm:text-xs font-medium text-gray-800 truncate">New lead: <span class="font-semibold">Mike Torres</span> &mdash; AC repair, residential</div>
-                                    </div>
-                                    <span class="text-[10px] text-gray-300 flex-shrink-0 hidden sm:inline">3s ago</span>
-                                </div>
-                                <div class="notif-card notif-2 flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-3">
-                                    <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-brand-50 flex items-center justify-center flex-shrink-0">
-                                        <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
-                                    </div>
-                                    <div class="flex-1 min-w-0">
-                                        <div class="text-[10px] sm:text-xs font-medium text-gray-800 truncate">AI qualified: <span class="text-gray-500">Residential, within service area, urgent</span></div>
-                                    </div>
-                                    <span class="text-[10px] text-gray-300 flex-shrink-0 hidden sm:inline">2s ago</span>
-                                </div>
-                                <div class="notif-card notif-3 flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-3">
-                                    <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-emerald-50 flex items-center justify-center flex-shrink-0">
-                                        <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                                    </div>
-                                    <div class="flex-1 min-w-0">
-                                        <div class="text-[10px] sm:text-xs font-medium text-gray-800 truncate">Proposal emailed to <span class="font-semibold">mike.torres@gmail.com</span></div>
-                                    </div>
-                                    <span class="text-[10px] text-gray-300 flex-shrink-0 hidden sm:inline">1s ago</span>
-                                </div>
-                                <div class="notif-card notif-4 flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-3">
-                                    <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-purple-50 flex items-center justify-center flex-shrink-0">
-                                        <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                                    </div>
-                                    <div class="flex-1 min-w-0">
-                                        <div class="text-[10px] sm:text-xs font-medium text-gray-800 truncate">Booked: <span class="font-semibold text-purple-600">Tomorrow, 10:00 AM</span> &mdash; AC diagnostic</div>
-                                    </div>
-                                    <span class="text-[10px] text-gray-300 flex-shrink-0 hidden sm:inline">now</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="relative lg:col-span-3">
+                    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] aspect-square rounded-full blur-2xl pointer-events-none" style="background:#f0f5ff"></div>
+                    <picture class="relative block">
+                        <source type="image/webp" srcset="/assets/clay/AA1-ai-automation-hero-640.webp 640w, /assets/clay/AA1-ai-automation-hero-1280.webp 1280w, /assets/clay/AA1-ai-automation-hero-2560.webp 2560w" sizes="(min-width: 1024px) 56vw, 92vw">
+                        <img src="/assets/clay/AA1-ai-automation-hero-640.png" srcset="/assets/clay/AA1-ai-automation-hero-640.png 640w, /assets/clay/AA1-ai-automation-hero-1280.png 1280w" sizes="(min-width: 1024px) 56vw, 92vw" width="1280" height="743" fetchpriority="high" alt="Marco sipping coffee while Tally the clipboard runs a conveyor machine that turns crumpled paper into neat envelopes" class="w-full h-auto lg:w-auto lg:max-w-full lg:max-h-[72vh] lg:mx-auto">
+                    </picture>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- What Gets Automated -->
-    <section id="automations" class="py-24 bg-brand-50/50">
+    <section id="automations" class="py-24" style="background:#f3e4d0">
         <div class="max-w-6xl mx-auto px-6">
             <div class="text-center mb-14">
+                <picture class="reveal block max-w-[380px] mx-auto mb-8">
+                    <source type="image/webp" srcset="/assets/clay/AA2-missed-call-text-back-640.webp 640w, /assets/clay/AA2-missed-call-text-back-1280.webp 1280w, /assets/clay/AA2-missed-call-text-back-2560.webp 2560w" sizes="(min-width: 640px) 380px, 80vw">
+                    <img src="/assets/clay/AA2-missed-call-text-back-640.png" srcset="/assets/clay/AA2-missed-call-text-back-640.png 640w, /assets/clay/AA2-missed-call-text-back-1280.png 1280w" sizes="(min-width: 640px) 380px, 80vw" width="1280" height="748" loading="lazy" decoding="async" alt="Radar holding a phone and tossing a paper-airplane text while Marco fixes the pipes under a sink" class="w-full h-auto">
+                </picture>
                 <span class="reveal text-sm font-semibold text-brand-600 uppercase tracking-wider">What Gets Automated</span>
                 <h2 class="reveal reveal-delay-1 font-bold text-3xl sm:text-4xl text-brand-900 mt-3 mb-4">Six workflows that run your business while you work</h2>
                 <p class="reveal reveal-delay-2 text-gray-500 text-lg max-w-xl mx-auto">Each one connects your existing tools with AI. No new apps to learn &mdash; everything plugs into what you already use.</p>
