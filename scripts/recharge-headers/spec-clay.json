@@ -1,0 +1,278 @@
+[
+ {
+  "slug": "why-a-battery-beats-a-time-limit",
+  "backdrop": {
+   "angle": 0,
+   "stops": [
+    [
+     0,
+     "#d3ecd0"
+    ],
+    [
+     0.5,
+     "#fbf0cf"
+    ],
+    [
+     1,
+     "#f7d6cd"
+    ]
+   ],
+   "blobs": [],
+   "shadow": 0.22,
+   "discs": [
+    {
+     "x": 0.42,
+     "y": 0.62,
+     "r": 0.3,
+     "color": "#ffffff",
+     "alpha": 0.45
+    },
+    {
+     "x": 0.42,
+     "y": 0.62,
+     "r": 0.37,
+     "color": "#ffffff",
+     "alpha": 0.5,
+     "stroke": 4
+    },
+    {
+     "x": 0.42,
+     "y": 0.62,
+     "r": 0.44,
+     "color": "#ffffff",
+     "alpha": 0.3,
+     "stroke": 4
+    }
+   ]
+  },
+  "phones": [
+   {
+    "shot": "04-drain-day__detail-100__light__iphone18pro.png",
+    "x": 0.17,
+    "top": 0.2,
+    "angle": 7,
+    "w": 0.2
+   },
+   {
+    "shot": "04-drain-day__detail-05__light__iphone18pro.png",
+    "x": 0.62,
+    "top": 0.2,
+    "angle": -7,
+    "w": 0.2
+   },
+   {
+    "shot": "04-drain-day__detail-45__light__iphone18pro.png",
+    "x": 0.4,
+    "top": 0.09,
+    "angle": 0,
+    "w": 0.235
+   }
+  ],
+  "clay": [
+   {
+    "img": "B1.png",
+    "x": 0.83,
+    "bottom": 0.95,
+    "h": 0.62,
+    "foot": 0.9
+   }
+  ]
+ },
+ {
+  "slug": "recharge-vs-screen-time-opal-one-sec",
+  "backdrop": {
+   "angle": 20,
+   "stops": [
+    [
+     0,
+     "#f7f2e8"
+    ],
+    [
+     1,
+     "#e6f3e2"
+    ]
+   ],
+   "blobs": [],
+   "shadow": 0.22,
+   "discs": [
+    {
+     "x": 0.55,
+     "y": 0.66,
+     "r": 0.3,
+     "color": "#bfe5bb",
+     "alpha": 0.9
+    },
+    {
+     "x": 0.55,
+     "y": 0.66,
+     "r": 0.38,
+     "color": "#9fd49b",
+     "alpha": 0.45,
+     "stroke": 4
+    }
+   ]
+  },
+  "phones": [
+   {
+    "shot": "05-shield__shield-swipey__dark__iphone18pro.png",
+    "x": 0.74,
+    "top": 0.17,
+    "angle": -8,
+    "w": 0.205
+   },
+   {
+    "shot": "02-home__overview__light__iphone18pro.png",
+    "x": 0.52,
+    "top": 0.09,
+    "angle": 0,
+    "w": 0.235
+   }
+  ],
+  "clay": [
+   {
+    "img": "B2.png",
+    "x": 0.25,
+    "bottom": 0.95,
+    "h": 0.66,
+    "foot": 0.55
+   }
+  ]
+ },
+ {
+  "slug": "battery-digital-detox-guide",
+  "backdrop": {
+   "angle": 90,
+   "stops": [
+    [
+     0,
+     "#d5e9f6"
+    ],
+    [
+     0.62,
+     "#f4ecdc"
+    ],
+    [
+     1,
+     "#f8e0bd"
+    ]
+   ],
+   "blobs": [],
+   "shadow": 0.2,
+   "discs": [
+    {
+     "x": 0.45,
+     "y": 0.7,
+     "r": 0.32,
+     "color": "#ffffff",
+     "alpha": 0.4
+    },
+    {
+     "x": 0.11,
+     "y": 0.2,
+     "r": 0.065,
+     "color": "#ffd978",
+     "alpha": 0.95
+    }
+   ]
+  },
+  "phones": [
+   {
+    "shot": "11-progress-extras__achievement-unplugged__light__iphone18pro.png",
+    "x": 0.53,
+    "top": 0.19,
+    "angle": -7,
+    "w": 0.2
+   },
+   {
+    "shot": "07-focus-daysoff-settings__vacation-home__light__iphone18pro.png",
+    "x": 0.33,
+    "top": 0.09,
+    "angle": 0,
+    "w": 0.235
+   }
+  ],
+  "clay": [
+   {
+    "img": "B3.png",
+    "x": 0.78,
+    "bottom": 0.96,
+    "h": 0.66,
+    "foot": 0.75
+   }
+  ]
+ },
+ {
+  "slug": "screen-time-news-fall-2026",
+  "backdrop": {
+   "angle": 35,
+   "stops": [
+    [
+     0,
+     "#151b3a"
+    ],
+    [
+     0.55,
+     "#1d264e"
+    ],
+    [
+     1,
+     "#2c3a7c"
+    ]
+   ],
+   "blobs": [
+    {
+     "x": 0.8,
+     "y": 0.25,
+     "r": 0.14,
+     "color": "#f6e2a8",
+     "alpha": 0.18,
+     "blur": 120
+    }
+   ],
+   "shadow": 0.5,
+   "shadow_color": "#05070f",
+   "discs": [
+    {
+     "x": 0.42,
+     "y": 0.66,
+     "r": 0.3,
+     "color": "#2c3a7c",
+     "alpha": 0.8
+    },
+    {
+     "x": 0.42,
+     "y": 0.66,
+     "r": 0.38,
+     "color": "#4664d6",
+     "alpha": 0.35,
+     "stroke": 4
+    }
+   ]
+  },
+  "phones": [
+   {
+    "shot": "08-widgets-live-activity__dynamic-island-expanded__dark__iphone18pro.png",
+    "x": 0.29,
+    "top": 0.18,
+    "angle": 7,
+    "w": 0.205
+   },
+   {
+    "shot": "03-detail-editor__detail-sparky__dark__iphone18pro.png",
+    "x": 0.51,
+    "top": 0.09,
+    "angle": 0,
+    "w": 0.235
+   }
+  ],
+  "clay": [
+   {
+    "img": "B4.png",
+    "x": 0.8,
+    "bottom": 0.95,
+    "h": 0.68,
+    "foot": 0.55
+   }
+  ]
+ }
+]

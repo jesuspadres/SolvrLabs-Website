@@ -64,3 +64,13 @@ The weekly task must follow these when it writes a post:
    Use `class="text-brand-600 hover:text-brand-700 font-medium"`.
 2. **Link back from 2 older related posts.** In the two most related existing posts (same industry page first), add one sentence that links the new post by its title. Put it at the end of a section that fits, not inside a story or right before a list. Change nothing else in those posts.
 3. **Guides blocks.** `/radar`, `/home-services`, `/cleaning-services`, `/landscaping` and `/property-management` each have a `<!-- Guides -->` section with exactly 3 post cards. If the new post fits a page's topic better than one of its cards, replace that card with one for the new post (copy an existing card's markup; header image: the same 16:9 card image markup as the post's `blog.html` card (`<slug>-1280.webp` srcset), or `/blog/images/<slug>.png` for a fallback header; tag, title and summary from the new `blog.html` card). Always keep 3.
+
+## Recharge posts
+
+Posts under `/recharge/blog` don't use clay scenes. Their header is real app screens in iPhone frames plus one clay character from the Recharge cast (Richie, Swipey, Chatty, Sparky), built by `scripts/recharge-headers/compose.py`:
+
+1. Make one transparent clay cut-out of a cast member (ElevenLabs, same flow and the same one-generation rule as above), upscale it with Real-ESRGAN x4plus at its native 4x (`-s 2` garbles x4plus output into tiles), Lanczos down to 2x, and trim the transparent edges.
+2. Pick 2 or 3 iphone18pro screens from the Recharge render library (`~/Documents/social-battery/marketing/renders/`). Use the original RGBA PNGs, real screens only: `scripts/recharge-headers/iphone.py` grows the iPhone 18 Pro frame (black border, aluminium edge, side buttons) outward from each render's own screen alpha, so the corners stay even. The screen already has the Dynamic Island. compose.py calls it for you; for a single framed phone run `python3 scripts/recharge-headers/iphone.py <render.png> <screen width> <out.png>`.
+3. Add an entry to `scripts/recharge-headers/spec-clay.json` (backdrop, phones, clay) and run `CLAY_DIR=<cut-outs> python3 scripts/recharge-headers/compose.py scripts/recharge-headers/spec-clay.json <screens dir> <out> <slug>`. Copy `<out>/<slug>.png` (1200x630) to `recharge/blog/images/`.
+4. Alt text names the screens and the character, e.g. "Three Recharge screens ... in iPhone frames, with Swipey ...".
+5. Check it at full size: every phone must read as a real iPhone (island, side buttons, even corners) and the clay must be clean, with no tiling.
